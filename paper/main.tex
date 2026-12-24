@@ -1,0 +1,68 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,array,tabularx,enumitem,xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks,allcolors=blue!55!black]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\graphicspath{{figures/}}
+\input{generated/numbers}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlist{leftmargin=2em,itemsep=2pt,topsep=3pt}
+
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\grad}{\nabla}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\T}{^{\top}}
+\newcommand{\up}{\mathrm{up}}
+\newcommand{\low}{\mathrm{low}}
+\newcommand{\cyl}{\mathrm{cyl}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\std}{std}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Rea}{Re}
+\newcommand{\lean}{\textsuperscript{\textsf{L}}}
+
+\title{The Unobservable Geometry of Near-Field Monocular and Deformable SLAM:
+Exact Ambiguity Families, Metric-Scale Conditioning, Budgeted Non-Rigid Certificates, and Multi-LED Design}
+\author{[Authors and affiliations to be completed]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{sections/abstract}
+\input{sections/intro}
+\input{sections/model}
+\input{sections/band}
+\input{sections/scale}
+\input{sections/leds}
+\input{sections/deform}
+\input{sections/experiments}
+\input{sections/discussion}
+
+\appendix
+\input{sections/appendix}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

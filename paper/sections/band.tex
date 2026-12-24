@@ -1,0 +1,113 @@
+\section{How much can depth vary, and what does regularisation choose?}\label{sec:band}
+
+\subsection{The exact band}
+
+In this subsection \(Q\) is axisymmetric, \(Q\in C^1([\theta_{\min},\theta_{\max}])\), \(Q>0\) and \(Q'<0\): the image darkens towards the end of the lumen. The cylinder of radius \(R\) has \(Q=R^2/\sin^3\theta\) and \(v_\cyl=R^2/(2\sin^2\theta)\).
+
+\begin{lemma}[Axisymmetric family]\label{lem:family}
+For \(\beta\in[0,\pi/2]\) the problem \(v'=-\sqrt{Q^2-4v^2}\), \(2v(\theta_{\max})=Q(\theta_{\max})\sin\beta\), has a unique \(C^1\) solution \(v_\beta\) on \([\theta_{\min},\theta_{\max}]\). It satisfies \(0<2v_\beta<Q\) for \(\theta<\theta_{\max}\) and is continuous and strictly increasing in \(\beta\).
+\end{lemma}
+
+This extends to every decreasing \(Q\) the one-parameter family that \cite{breuss12} found for circularly symmetric images. Write \(v_\low=v_0\) and \(v_\up=v_{\pi/2}\). The proof is in \cref{app:proofs}; it rests on the fact that \(\mathcal G(s,v)=\sqrt{Q^2-4v^2}\) decreases in \(v\), so two solutions integrated from the rim inwards, in \(s=\theta_{\max}-\theta\), can only approach each other.
+
+\begin{theorem}[Exact band]\label{thm:band}
+\begin{enumerate}[label=(\alph*)]
+\item\lean{} If \(v\ge0\) is Lipschitz with \(\abs{\grad v}^2+4v^2\le Q^2\) almost everywhere, then \(v\le v_\up\).
+\item If \(v>0\) is a \(C^1\) solution of \cref{eq:hj} with \(\partial_\theta v\le0\) at \(\theta_{\min}\), then \(v\ge v_\low\).
+\item For each \(\theta<\theta_{\max}\), every value in \((v_\low(\theta),v_\up(\theta)]\) is attained by a \(C^1\) surface with the same image and the same \(A\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) By Fubini, on almost every meridian \(v\) is Lipschitz with \(\abs{\partial_\theta v}\le\sqrt{Q^2-4v^2}\) almost everywhere, and \(2v\le Q\) by continuity. In the variable \(s\), \(\dot v\le\mathcal G(s,v)\), \(\dot v_\up=\mathcal G(s,v_\up)\) and \(v(0)\le v_\up(0)\). If \(v>v_\up\) on \((s_0,s_1]\) with equality at \(s_0\), monotonicity of \(\mathcal G\) gives \(\frac{d}{ds}(v-v_\up)\le0\) there, a contradiction. Continuity in \(\varphi\) extends the bound to every meridian.
+
+(b) Suppose \(m=\min(v-v_\low)<0\), attained at \((\theta_*,\varphi_*)\). At an interior minimum the gradients agree and \cref{eq:hj} forces \(v=v_\low\). At \(\theta_{\max}\), \(v_\low=0<v\). At \(\theta_{\min}\), \(\partial_\varphi v=0\) and \(\partial_\theta v\ge v_\low'\); with \(\partial_\theta v\le0\) this gives \(\abs{\partial_\theta v}\le\abs{v_\low'}\), so \(Q^2=\abs{\partial_\theta v}^2+4v^2<v_\low'^2+4v_\low^2=Q^2\).
+
+(c) \(\beta\mapsto v_\beta(\theta)\) is continuous with extreme values \(v_\low(\theta)\) and \(v_\up(\theta)\).
+\end{proof}
+
+The hypothesis in (b) fixes the tubular topology: depth increases towards the end of the lumen. Without it the discrete concave--convex ambiguity enters. Part (a) admits creases but not depth discontinuities, a restriction to which \cref{cor:image} and \cref{sec:exp1} return.
+
+\begin{theorem}[Elementary bounds for the image of a cylinder]\label{thm:bounds}
+Let \(Q=R^2/\sin^3\theta\). Every surface that satisfies \cref{thm:band}(a), and (b) for the lower bound, obeys
+\begin{equation}\label{eq:bounds}
+1-\left(\frac{\tan(\theta/2)}{\tan(\theta_{\max}/2)}\right)^{2}\le\left(\frac{d(\theta,\varphi)}{d_\cyl(\theta)}\right)^{2}\le1+\tan^2\theta\,\cot^2\theta_{\max}\left(\frac1{\sin\theta_{\max}}-1\right).
+\end{equation}
+\end{theorem}
+\begin{proof}
+It suffices to treat \(v_\up\) and \(v_\low\). With \(\Delta=v-v_\cyl\), subtracting the two equations gives
+\begin{equation}\label{eq:contraction}
+\Delta'=\kappa\Delta,\qquad\kappa=\frac{4(v+v_\cyl)}{\abs{v'}+\abs{v_\cyl'}}>0 .
+\end{equation}
+\emph{Upper bound.} \(\Delta(\theta_{\max})=\frac{R^2}2(\sin^{-3}\theta_{\max}-\sin^{-2}\theta_{\max})\ge0\), so \(\Delta\ge0\) and \(\abs{v'}\le\abs{v_\cyl'}\). Hence \(\kappa\ge4v_\cyl/\abs{v_\cyl'}=2\tan\theta\) and \(\Delta(\theta)\le\Delta(\theta_{\max})\cos^2\theta_{\max}/\cos^2\theta\). Divide by \(v_\cyl(\theta)\).
+\emph{Lower bound.} \(\Delta(\theta_{\max})=-v_\cyl(\theta_{\max})\). With \(v\ge0\) and \(\abs{v'}\le Q\), \(\kappa\ge4v_\cyl/(Q+\abs{v_\cyl'})=2\tan(\theta/2)\), so \(\abs{\Delta(\theta)}\le v_\cyl(\theta_{\max})\bigl(\cos(\theta_{\max}/2)/\cos(\theta/2)\bigr)^4\). Divide by \(v_\cyl(\theta)\) and use \(\sin^2t/\cos^4(t/2)=4\tan^2(t/2)\).
+\end{proof}
+
+Near the axis \(\tan\theta=R/z\), so the relative width of the band is \(O((R/z)^2)\): depth far down the lumen is determined well, depth beside the camera is not (\cref{fig:band}a). For a rim at \(60^\circ\) the exact band at \(\theta=50^\circ\) is \([\nBandLowFifty,\nBandUpFifty]\) times the true depth.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{band}
+\caption{(a) Depths compatible with the image of a cylinder, relative to its depth. (b) Interval of diameters certified by \cref{cor:image} from one image with known radiometry, for \nCertN{} simulated polyps (\cref{sec:exp1}).}\label{fig:band}
+\end{figure}
+
+\begin{proposition}[Largest pointwise magnification\lean]\label{prop:magnify}
+For any image, if \(d\) and \(d'\) are compatible with the same \(A\) and \(\alpha\) is the incidence of \(d\) at \(u\), then \(d'(u)/d(u)\le(\cos\alpha)^{-1/2}\). For the reflectance of \cref{thm:brdf} the bound is \(\sqrt{f(1)/f(\cos\alpha)}\).
+\end{proposition}
+\begin{proof}
+\(d'^2\le Q=d^2/\cos\alpha\). In general \(d'^2=Af(c')/I\le Af(1)/I\).
+\end{proof}
+
+\paragraph{Consequence for lesion size.} With calibrated radiometry, a \(4\)~mm lesion can pass for a \(10\)~mm one only if seen at \(\nIncFourTen^\circ\) incidence or more, whereas \(9\) and \(10\)~mm can be confused from \(\nIncNineTen^\circ\). An exact ghost pair with a smooth polyp, built with \cref{prop:mean}, has transverse widths of \(\nPolypNear\) and \(\nPolypFar\)~mm. The ambiguity crosses the clinical threshold; it does not turn a diminutive lesion into a large one. If the product of power, gain and albedo is unknown, the global scale map of \cref{sec:model} permits any factor, but that is a different and already known ambiguity.
+
+\subsection{Selection by smoothness}
+
+Methods that estimate depth from one image add a smoothness term. The next result identifies what such a term does to the ambiguity, for any image.
+
+\begin{theorem}[Maximal solution and selection]\label{thm:selection}
+Let \(Q\in C(\bar\Omega)\) be arbitrary and let \(\mathcal Z\ne\emptyset\) be the set of positive Lipschitz surfaces that satisfy \cref{eq:hj} almost everywhere.
+\begin{enumerate}[label=(\alph*)]
+\item The supremum \(v_{\max}\) of the nonnegative Lipschitz subsolutions belongs to \(\mathcal Z\) and is a viscosity solution in \(\Omega\).
+\item\lean{} For every bounded measurable weight \(\omega>0\) that depends only on the image and every continuous strictly increasing \(\Phi\) with \(J(v_{\max})<\infty\), the functionals
+\[
+J(d)=\int_\Omega\omega\,\Phi(\abs{\grad d})\,du,\qquad\tilde J(d)=\int_\Omega\omega\,\Phi(\abs{\grad\log d})\,du
+\]
+attain their minimum over \(\mathcal Z\) at \(v_{\max}\) and only there.
+\item If \(Q\) is axisymmetric with \(Q'<0\), then \(v_{\max}=v_\up\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Subsolutions satisfy \(2v\le Q\) and \(\abs{\grad v}\le Q\), so they are equibounded and equi-Lipschitz and \(v_{\max}\) is Lipschitz. For Hamiltonians convex in the gradient, Lipschitz almost-everywhere subsolutions coincide with viscosity subsolutions \cite{bardi97}, a property preserved by suprema. If \(v_{\max}\) failed to be a supersolution at \(u_0\), some \(\phi\in C^1\) would touch it from below there with \(\abs{\grad\phi}^2+4\phi^2<Q^2\) nearby, and \(\max(v_{\max},\phi+\epsilon-\epsilon'\abs{u-u_0}^2)\) would be a larger subsolution for suitable small \(\epsilon,\epsilon'\) (Perron's method). A Lipschitz viscosity solution satisfies the equation almost everywhere, and \(v_{\max}\) is positive because it dominates an element of \(\mathcal Z\).
+
+(b) On \(\mathcal Z\), almost everywhere,
+\begin{equation}\label{eq:gradv}
+\abs{\grad d}^2=\frac{Q^2-4v^2}{2v},\qquad\abs{\grad\log d}^2=\frac{Q^2-4v^2}{4v^2},
+\end{equation}
+and both decrease strictly in \(v\in(0,Q/2]\). Since \(v\le v_{\max}\), the integrands of \(d\) dominate those of \(d_{\max}\) pointwise. Equality of the integrals forces equal gradients almost everywhere, hence \(v=v_{\max}\).
+
+(c) \(v_\up\) is a subsolution and \cref{thm:band}(a) gives \(v_{\max}\le v_\up\).
+\end{proof}
+
+Part (a) is standard Perron theory, and \cite{breuss12} already observed that viscosity schemes return one particular member of the family. The content is (b): regularisation picks the same member, whatever its weight and form.
+
+\begin{corollary}[Direction of the bias]\label{cor:bias}
+Among all surfaces that explain the image exactly, every isotropic first-order smoothness term selects the farthest: the depth bias is nonnegative at every point. For a cylinder the bias at the rim is the factor \((\sin\theta_{\max})^{-1/2}\), that is \(\nBiasFF\%\), \(\nBiasSixty\%\) and \(\nBiasSeventy\%\) for rims at \(45^\circ\), \(60^\circ\) and \(70^\circ\). If \(D\ge0\) is a continuous data term that vanishes exactly on a compact set \(\mathcal K_0\) of surfaces, minimisers of \(D+\lambda J\) accumulate, as \(\lambda\to0^+\), at minimisers of \(J\) on \(\mathcal K_0\): lowering the weight does not remove the bias.
+\end{corollary}
+\begin{proof}
+The first two claims restate \cref{thm:selection} and \(v_\up(\theta_{\max})=Q(\theta_{\max})/2\). For the last, let \(x_\lambda\) be a minimiser and \(z\in\mathcal K_0\). From \(D(x_\lambda)+\lambda J(x_\lambda)\le\lambda J(z)\), \(D(x_\lambda)\to0\) and \(J(x_\lambda)\le J(z)\); lower semicontinuity passes to the limit.
+\end{proof}
+
+The edge-aware term of LightDepth \cite{lightdepth} weights the two image axes separately and is not isotropic, so the theorem covers it only for axisymmetric depth, where the two derivatives are proportional. When the albedo is free as well, every \(C^1\) depth has zero photometric loss with a matching albedo proportional to \(I\,d^2\sqrt{1+\abs{\grad\log d}^2}\)\lean{} and the priors decide alone.
+
+\subsection{A certificate computed from the image}
+
+\begin{corollary}[Band for an arbitrary image]\label{cor:image}
+Let \(Q\in C(\bar\Omega)\) be arbitrary on an annulus.
+\begin{enumerate}[label=(\alph*)]
+\item For each \(\varphi\) let \(V_\varphi\) solve \(\dot V=\sqrt{(Q(\cdot,\varphi)^2-4V^2)_+}\) from \(V=Q/2\) at the rim inwards, truncated to \(V\le Q/2\). If \(v\ge0\) satisfies \(\abs{\partial_\theta v}^2+4v^2\le Q^2\) almost everywhere on that meridian and, traversed inwards, is Lipschitz except for \emph{downward} jumps, then \(v\le V_\varphi\).
+\item Let \(q(\theta)=\min_{\theta'\le\theta}\min_\varphi Q(\theta',\varphi)\) and let \(v_q\) solve \(v_q'=-\sqrt{q^2-4v_q^2}\), \(v_q(\theta_{\max})=0\). If \(v>0\) is a \(C^1\) solution with \(\partial_\theta v\le0\) at \(\theta_{\min}\), then \(v\ge v_q\).
+\item Behind an occluding fold \(v\) jumps upward as one moves inwards, and (a) may fail beyond the jump. The bound \(2v\le Q\) remains valid.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) Where \(V_\varphi=Q/2\) the claim is \(2v\le Q\). Elsewhere the argument of \cref{thm:band}(a) applies, since \(y\mapsto\sqrt{(Q^2-4y^2)_+}\) is nonincreasing and a downward jump of \(v\) cannot make \(v-V_\varphi\) positive. (b) \(q\) is continuous, nondecreasing inwards and \(q\le Q\); as in \cref{lem:family}, \(2v_q<q\) for \(\theta<\theta_{\max}\). At an interior negative minimum of \(v-v_q\) the gradients agree and \(Q^2=v_q'^2+4v^2<v_q'^2+4v_q^2=q^2\le Q^2\). The boundaries are treated as in \cref{thm:band}(b). (c) Take two coaxial cylinders of different radii joined by a ring that hides the step.
+\end{proof}

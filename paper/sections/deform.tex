@@ -1,0 +1,59 @@
+\section{Deforming scenes}\label{sec:deform}
+
+\subsection{Pose error under an elastic budget}
+
+Let the tissue be a discretised linear elastic body with displacement \(x\in\R^N\) from a reference shape and energy \(E(x)=\frac12x\T Hx\), \(H\succeq0\). Images determine at most \(y=Bx\), the shape of the visible part relative to the camera. The rigid displacement of the visible part with respect to the anatomy is \(\xi=Cx\in\R^p\). Since the pose of the camera relative to the visible part is observable, the error in \(\xi\) is the error in the absolute pose. We measure it by \(\norm\xi_N^2=\xi\T N\xi\) with \(N\succ0\).
+
+\begin{theorem}[Minimax pose error]\label{thm:pose}
+Let \(Z\) be a basis of \(\ker B\).
+\begin{enumerate}[label=(\alph*)]
+\item (Known in substance, \cite{gomez22,bartoli25}.) If some \(z\in\ker B\cap\ker H\) has \(Cz\neq0\), the worst-case error is infinite for every budget \(\Lambda\ge0\). Rigid motions of an unanchored body are of this kind.
+\item If the body is anchored, \(Z\T HZ\succ0\), then for each compatible \(y\) the feasible set of \(\xi\) under \(E(x)\le\Lambda\) is the ellipsoid
+\[
+\bigl\{\xi_*+\zeta:\ \zeta\in\im P,\ \tfrac12\zeta\T P^+\zeta\le\Lambda-E_{\min}(y)\bigr\},\qquad P=CZ(Z\T HZ)^{-1}Z\T C\T,
+\]
+centred at the pose \(\xi_*(y)\) of the minimum-energy configuration. The minimax error over all estimators is \(\sqrt{2\Lambda\,\lambda_{\max}(N^{1/2}PN^{1/2})}\), and the minimum-energy estimate attains it.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) \(x+\tau z\) has the same data and the same energy for all \(\tau\). (b) Compatible configurations are \(x_*+Z\zeta\) with \(Z\T Hx_*=0\), so \(E=E_{\min}+\frac12\zeta\T Z\T HZ\zeta\), and the image under \(C\) of this ellipsoid is the one stated. It is symmetric about \(\xi_*\), so its half-diameter is the error of the central estimate and no other choice is better for that \(y\). The maximum over \(y\) is at \(y=0\).
+\end{proof}
+
+For a thin tube of radius \(R\), wall thickness \(h\) and moduli \(Y\), \(G\), anchored at distance \(\ell\) beyond a rigid visible part, the axial and roll errors are \(\sqrt{\Lambda\ell/(\pi RhY)}\) and \(\sqrt{\Lambda\ell/(\pi R^3hG)}\). The error grows with the length of colon between the visible part and the nearest fixed point. No image term reduces it, because the images are identical.
+
+\subsection{Certificates without ground truth}
+
+For rigid trajectories, if a forward estimate \(f\) and a backward estimate \(b\) differ by \(2\delta\) in a metric that is invariant under rigid motions, one of them errs by at least \(\delta\) \cite{bifrost}. When the tissue moves between the two passes, a discrepancy may be anatomy and not error. Deformations of bounded energy do not form a group, so there is no quotient space to pass to. The budget has to be carried along.
+
+\begin{proposition}[Budgeted certificates\lean]\label{prop:cert}
+Let \((\mathcal X,\mathsf d)\) be a pseudometric space and \(\{G_r\}_{r\ge0}\) families of bijections with \(G_rG_s\subset G_{r+s}\), \(G_r^{-1}=G_r\), \(\mathrm{id}\in G_r\) and \(\mathsf d(gx,gy)\le\kappa(r)\mathsf d(x,y)\) for \(g\in G_r\). Put \(\mathsf d_r(x,y)=\inf_{g\in G_r}\mathsf d(x,gy)\) and \(\varrho(r)=\sup\{\mathsf d(gy,y):g\in G_r,y\in\mathcal X\}\). Then
+\[
+\mathsf d_{r+s}(x,z)\le\mathsf d_r(x,y)+\kappa(r)\mathsf d_s(y,z),\qquad\mathsf d_r(y,x)\le\kappa(r)\mathsf d_r(x,y).
+\]
+If \(\mathsf d_{r+s}(f,b)\ge2\delta\), then every ground truth \(z\) satisfies \(\mathsf d_r(f,z)\ge\delta\) or \(\kappa(r)\kappa(s)\,\mathsf d_s(b,z)\ge\delta\). Moreover \(\mathsf d(x,y)-\varrho(r)\le\mathsf d_r(x,y)\le\mathsf d(x,y)\).
+\end{proposition}
+\begin{proof}
+For \(g\in G_r\), \(k\in G_s\), \(\mathsf d(x,gkz)\le\mathsf d(x,gy)+\kappa(r)\mathsf d(y,kz)\); take infima. Also \(\mathsf d(y,g^{-1}x)\le\kappa(r)\mathsf d(gy,x)\). Combining both, \(2\delta\le\mathsf d_r(f,z)+\kappa(r)\kappa(s)\mathsf d_s(b,z)\). The last claim is the triangle inequality.
+\end{proof}
+
+Displacements with \(\norm w\le r\) for a seminorm that is invariant under rotations satisfy the hypotheses with \(\kappa\equiv1\), combined with rigid motions. In \cref{sec:exp3} we use the root mean square gradient of the displacement over a neighbourhood graph. The certificate is one-sided: agreement proves nothing. It also has a blind spot that no refinement removes. An error that is itself a deformation of size at most \(r\), such as a \(10\%\) scale drift, cannot be told from one.
+
+\subsection{View-dependent colour}\label{sec:sh}
+
+Radiance fields absorb geometric error in colours that depend on the viewing direction. Consider a planar texture \(T\) represented by a primitive displaced by \(\Delta\) in depth. From direction \(u\), at colatitude \(\theta\) and azimuth \(\psi\) about the surface normal, the colour needed is \(f(u)=T(x+\Delta\tan\theta(\cos\psi,\sin\psi))\). Let \(V_L\) be the spherical harmonics of degree at most \(L\), \(\mathcal B_\alpha\) the cap \(\theta\le\alpha\) with its normalised \(L^2\) norm, and \(\mathcal E_L=\inf_{h\in V_L}\norm{f-h}_{\mathcal B_\alpha}\).
+
+\begin{proposition}[Residual left by degree \(L\)]\label{prop:sh}
+\begin{enumerate}[label=(\alph*)]
+\item For \(T(x)=\cos(k\cdot x)\), averaging over the phase of the texture,
+\begin{equation}\label{eq:bessel}
+\langle\mathcal E_L^2\rangle\ \ge\ \Bigl\langle\sum_{n>L}J_n(\abs k\Delta\tan\theta)^2\Bigr\rangle_{\mathcal B_\alpha}.
+\end{equation}
+\item For \(T\in C^\infty\) and \(\alpha\to0\), \(\mathcal E_L=\mathfrak c_L(\alpha\Delta)^{L+1}+O(\alpha^{L+2})\), with \(\mathfrak c_L\) the norm on the unit disk of the harmonic part of \(\frac1{(L+1)!}(\xi\cdot\grad)^{L+1}T(x)\).
+\item If all views lie on a great circle through the normal, \(\mathcal E_L=O(\alpha^{2L+1})\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The cap is invariant under rotation about the normal, so azimuthal modes are orthogonal and \(V_L\) contains only modes \(\abs n\le L\). (a) By Jacobi--Anger, \(\cos(\phi+z\cos\psi)=\Rea e^{i\phi}\sum_ni^nJ_n(z)e^{in\psi}\); the phase average of the energy in modes \(\pm n\) is \(J_n(z)^2\), and those with \(n>L\) are out of reach. (b) In mode \(n\), \(V_L\) contains \(\sin^n\theta\,\mathcal P_{L-n}(\cos\theta)\), and that component of \(f\) is \(\theta^n\) times a smooth even function, approximable to \(O(\alpha^{2L+2-n})\), which is \(O(\alpha^{L+2})\) for \(n\le L\). Modes \(n\ge L+1\) are \(O(\theta^{L+1})\), and at that order only \(n=L+1\) contributes. (c) \(\{\cos m\omega,\sin m\omega\}_{m\le L}\) interpolates the first \(2L+1\) Taylor coefficients.
+\end{proof}
+
+The tail in \cref{eq:bessel} is negligible for \(\abs k\Delta\tan\alpha\ll L\) and not for \(\abs k\Delta\tan\alpha\gtrsim L\). An endoscope that advances along a lumen sees each patch of wall through a narrow cone, the regime in which wrong depth is cheapest to hide.

@@ -1,0 +1,73 @@
+\section{Metric scale: the order is set by a multipole}\label{sec:scale}
+
+With \(x=0\) in \cref{eq:model}, scaling the scene, the camera path and \(\rho\) by \(\lambda\), \(\lambda\) and \(\lambda^2\) leaves every image unchanged, for any number of poses\lean{} \cite{endometric}. An offset source breaks this symmetry. We ask at what rate.
+
+An \emph{emission} is a set of sources fired together, at \(\delta\ell_k\) in the camera frame, with weights \(w_k\), \(\sum w_k=1\). Its dipole is \(m_1=\sum w_k\ell_k\) and its second moment \(M=\sum w_k\ell_k\ell_k\T\). A ring light, a diffuser and an extended source are emissions.
+
+\begin{theorem}[Multipoles]\label{thm:multipole}
+Let \(e=x/d\) with \(\abs e<1\) and \(\mu=u\cdot e/\abs e\). A source at \(x\) produces \(A\,F(e)/d^2\) with
+\begin{equation}\label{eq:gegenbauer}
+F(e)=\frac{c+n\cdot e}{\abs{u-e}^3}=\sum_{k\ge0}\abs e^k\Bigl[c\,C_k^{3/2}(\mu)+\tfrac{n\cdot e}{\abs e}\,C_{k-1}^{3/2}(\mu)\Bigr],
+\end{equation}
+where \(C_k^{3/2}\) are Gegenbauer polynomials and \(C_{-1}^{3/2}=0\). For an emission, the sensitivity \(S=\partial\log I/\partial\log\lambda\) to a common scale \(\lambda\) of scene and path is, up to a constant absorbed by the albedo,
+\begin{equation}\label{eq:orders}
+S=\begin{cases}
+-\dfrac{\delta}{d}\Bigl(3u+\dfrac nc\Bigr)\cdot m_1+O\bigl((\delta/d)^2\bigr)&\text{if }m_1\ne0,\\[2ex]
+-\dfrac{\delta^2}{d^2}\Bigl(15\,u\T Mu-3\tr M+\dfrac6c\,n\T Mu\Bigr)+O\bigl((\delta/d)^3\bigr)&\text{if }m_1=0.
+\end{cases}
+\end{equation}
+\end{theorem}
+\begin{proof}
+From \(x-X=d(e-u)\), \(n\cdot(x-X)=d(c+n\cdot e)\) and the prefactor is \(d^{-2}\). The series is the generating function of \(C_k^{3/2}\), absolutely convergent for \(\abs e<1\). Its first terms are \(F_1=3c\,u\cdot e+n\cdot e\) and \(F_2=\frac c2(15(u\cdot e)^2-3\abs e^2)+3(n\cdot e)(u\cdot e)\). Scaling the scene by \(\lambda\) multiplies the averaged term \(F_k\) by \(\lambda^{-k}\), so \(S=-\sum_kkF_k/\sum_kF_k\); keep the first nonvanishing order.
+\end{proof}
+
+A symmetric pair, a regular ring and a centred diffuser, fired at once, all have \(m_1=0\) and lose one order. The tubular shape of the scene plays no role: one offset LED keeps the first order even when the camera looks along the lumen.
+
+\begin{theorem}[Information with nuisances\lean]\label{thm:information}
+Let \(y_{ti}=\log I_{ti}+\sigma\xi_{ti}\) with independent standard Gaussian \(\xi\), for points \(i\) visible in all frames \(t\), with shape and poses known up to the common scale, and with free log-gains \(b_t\) and log-albedos \(a_i\). The Fisher information on \(\log\lambda\) is
+\begin{equation}\label{eq:interaction}
+\mathcal I=\sigma^{-2}\norm{\Pi S}_F^2,\qquad(\Pi S)_{ti}=S_{ti}-\bar S_{t\cdot}-\bar S_{\cdot i}+\bar S_{\cdot\cdot}.
+\end{equation}
+Hence \(\mathcal I=0\) for a single frame, for a single point or if \(\delta=0\). When \(\Pi\) does not annihilate the leading term of \cref{eq:orders}, \(\mathcal I=\Theta(\delta^2)\) if \(m_1\neq0\) and \(\Theta(\delta^4)\) if \(m_1=0\), and the Cram\'er--Rao bound on \(\log\lambda\) is of order \(\sigma d/\delta\) and \(\sigma(d/\delta)^2\) respectively.
+\end{theorem}
+\begin{proof}
+The profiled information of the Gaussian model is the squared distance from \(S\) to the nuisance space \(\{a_i+b_t\}\), and \(\Pi\) is the orthogonal projection onto its complement.
+\end{proof}
+
+In statistical terms, scale is visible only through the two-way interaction between frames and points: anything additive is explained by exposure or by pigment. Each row is a frame with its own emission. Several emissions fired in turn from one pose are several rows and can have \(\mathcal I>0\) without any camera motion. Unknown shape, poses or normals add nuisances and can only lower \(\mathcal I\), so \cref{eq:interaction} is an upper bound for any system that infers scale from these intensities. The loss can be total.
+
+\begin{proposition}[Free normals]\label{prop:normals}
+Suppose the normal of each point is also free and there are \(J\le3\) frames whose light vectors \(L_{ti}(\lambda)=\sum_kw_k\frac{x_{tk}-X_i}{\abs{x_{tk}-X_i}^3}\) are linearly independent for each \(i\). Then there are exact curves of scenes, one for each \(\lambda\) near \(1\), with identical images.
+\end{proposition}
+\begin{proof}
+\(I_{ti}=A_tL_{ti}(\lambda)\cdot b_i\) with \(b_i=\rho_in_i\in\R^3\) free. The matrix \(L_i(\lambda)\) with rows \(L_{ti}(\lambda)\) has rank \(J\) near \(\lambda=1\) and a continuous right inverse. The vector \(b_i(\lambda)=b_i+L_i(\lambda)^+(L_i(1)-L_i(\lambda))b_i\) gives the same images and is continuous with \(b_i(1)=b_i\).
+\end{proof}
+
+When the camera centres are aligned with a nearly co-located source, the vectors are coplanar, the hypothesis fails and information survives. Straight withdrawal along the lumen is in this sense a favourable motion.
+
+\begin{theorem}[Minimax error under bounded noise]\label{thm:minimax}
+Let the noise satisfy \(\norm\eta_\infty\le\varepsilon\), with no distributional assumption.
+\begin{enumerate}[label=(\alph*)]
+\item If \(f(t)\) is the vector of log-intensities at \(t=\log\lambda\in\mathcal T\) compact and \(\mathcal C\) the convex symmetric set of admissible nuisance differences, the least worst-case error of any estimator of \(t\) is \(\frac12\sup\{\abs{t-t'}:f(t)-f(t')\in\mathcal C+[-2\varepsilon,2\varepsilon]^N\}\).
+\item If the nuisance is a linear space \(\mathcal N\) and \(t\) is identifiable on \(\mathcal T\), then, as \(\varepsilon\to0\), this error is \((1+o(1))\,\varepsilon/\min_{\mathcal T}\operatorname{dist}_\infty(S,\mathcal N)\).
+\item\lean{} For one frame with free gain and log-albedo \(\eta\)-Lipschitz for a metric \(D_{ij}\) on the points, in the linearised model, it equals
+\begin{equation}\label{eq:emin}
+E_{\min}=\min_{i\ne j}\frac{2\varepsilon+\eta D_{ij}}{\abs{S_i-S_j}} .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Two scenes whose images differ by at most \(2\varepsilon\) are both compatible with the average image, so no estimator errs by less than \(\abs{t-t'}/2\) on both; the midpoint of the interval of compatible values attains the bound \cite{traub88}. (b) By identifiability and compactness admissible pairs satisfy \(\abs{t-t'}\to0\), and \(f(t)-f(t')=(t-t')S+O(\abs{t-t'}^2)\). (c) The difference of two \(\eta\)-Lipschitz functions is \(2\eta\)-Lipschitz, and every such function arises this way. We seek the largest \(\tau\) for which \(h=\tau S\) lies within \(2\varepsilon\) of a \(2\eta\)-Lipschitz function. This holds if and only if \(\abs{h_i-h_j}\le2\eta D_{ij}+4\varepsilon\) for all pairs: necessity is the triangle inequality; for sufficiency, McShane's extension \cite{mcshane34} \(\underline a_i=\min_j(h_j+2\eta D_{ij})\) is \(2\eta\)-Lipschitz with \(h_i-4\varepsilon\le\underline a_i\le h_i\), and \(\underline a+2\varepsilon\) works. Solve for \(\tau\) and halve.
+\end{proof}
+
+With \(\varepsilon=0\), \(E_{\min}=\eta/\Lip(S)\): noise-free pixels, in any number, do not yield scale from one frame unless the albedo variation is controlled. The formula turns that control into a number (\cref{fig:scale}a,\,b).
+
+\begin{remark}[Motion as baseline]\label{rem:motion}
+Since \(I\) depends on the position of the source and not on that of the camera, moving a co-located source by \(b\) between two frames is, at each surface point, the same as firing a source at \(b\). With alternating LEDs the effective constellation is \(\delta\ell_j+b_j\). Known motion is additional baseline, not error. Unknown motion of size at most \(\beta\) perturbs first-order data by a fraction of at most \(\beta/\delta\).
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{scale}
+\caption{Conditioning of metric scale on scanned colons (medians over \nScaleClips{} clips, mean depth \nScaleDepth~mm). (a,\,b) Minimax error of \(\log\lambda\) from one frame, \cref{eq:emin}, with \(2\%\) bounded noise, against the relative baseline \(\delta/\bar d\) and the albedo variation \(\eta\); values above \(1\) mean that scale is uncertain by more than a factor \(e\). (c) Cram\'er--Rao bound with \(2\%\) Gaussian noise, free gain and free albedo: eight views for the fused emissions, a single frame for the modulated ones.}\label{fig:scale}
+\end{figure}

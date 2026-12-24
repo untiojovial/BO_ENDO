@@ -1,0 +1,69 @@
+\section{Remaining proofs}\label{app:proofs}
+
+\begin{proof}[Proof of \cref{thm:brdf}]
+\(\bar v\in C^3\) gives \(\bar I\in C^2\), so the Hamiltonian below is \(C^2\) and its characteristic flow is \(C^1\). Since \(f\) is strictly increasing, \(\bar I\) fixes \(c=f^{-1}(2v\bar I/A)\) as a function of \(v\). Together with \(c=2v/\sqrt{4v^2+\abs{\grad v}^2}\) this gives \(\abs{\grad v}=\Psi(\theta,v):=2v\tan\arccos f^{-1}(2v\bar I/A)\), which is \(C^2\) and positive near the graph of \(\bar v\), where \(\abs{\bar v_\theta}>0\) is equivalent to \(c<1\). Let \(H=\abs p^2-\Psi^2\). At \(\theta=\theta_{\max}\) the data fix \(p_\varphi=h'\) and \(p_\theta=-(\Psi^2-h'^2/\sin^2\theta_{\max})^{1/2}\), and the boundary is not characteristic because \(\partial H/\partial p_\theta=2p_\theta\neq0\). Characteristics satisfy \(\dot\theta=2p_\theta\). For \(h=0\) they are the meridians, traversed with \(\dot\theta<0\) in finite time by compactness. The initial data \((h,h')\) depend on \(\varphi\) in a \(C^1\) manner. By continuous dependence, for small \(\varepsilon\) the sign \(\dot\theta<0\) persists, the curves can be parametrised by \(\theta\), and the maps \(\varphi_0\mapsto\varphi(\theta;\varphi_0)\) are \(C^1\)-close to the identity of \(\Sph^1\) uniformly in \(\theta\). They are diffeomorphisms, so there are no caustics on \(\mathcal A\), and the method of characteristics yields a unique \(C^2\) solution.
+\end{proof}
+
+\begin{proof}[Proof of \cref{lem:family}]
+Let \(s=\theta_{\max}-\theta\) and \(\dot v=\mathcal G(s,v)=\sqrt{Q^2-4v^2}\), extended by \(0\) for \(2v>Q\). \emph{Existence} is Peano's theorem. \emph{Permanence}: \(\dot v\ge0\) gives \(v\ge0\), and \(\dot v>0\) at \(v=0\) gives \(v>0\) for \(s>0\). If \(2v(s_1)=Q(s_1)\) with \(s_1>0\) and \(2v\le Q\) before, then \(\frac d{ds}(2v-Q)(s_1)=-\dot Q(s_1)<0\) because \(\dot Q=-Q'>0\), so \(2v>Q\) just before \(s_1\), a contradiction. \emph{Uniqueness and monotonicity}: \(\mathcal G\) is nonincreasing in \(v\ge0\). If \(v_1-v_2\) vanishes at \(s_0\) and is positive afterwards, its derivative is nonpositive there, a contradiction. The same argument shows that \(\abs{v_1-v_2}\) does not increase with \(s\), which gives continuity in \(\beta\). If \(v_\beta(s_1)=v_{\beta'}(s_1)\) with \(s_1>0\), both lie in \(0<2v<Q\), where \(\mathcal G\) is locally Lipschitz; they coincide on \((0,s_1]\) and, by continuity, at \(s=0\), so \(\beta=\beta'\).
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:linear}]
+From \cref{eq:gegenbauer}, \(\log F(e)-\log c=\log(1+n\cdot e/c)-\frac32\log(1-2\mu r+r^2)\), and \(-\frac32\log(1-2\mu r+r^2)=3\sum_{k\ge1}T_k(\mu)r^k/k\) with Chebyshev polynomials \(\abs{T_k}\le1\). The linear term is \(e\cdot(3u+n/c)\). By \cref{lem:hj}, \(n/c=-u+\grad\log d\), and \(\frac1d(2u+\grad\log d)=2su-\grad s\). The computation behind \cref{eq:homog}, applied to \(s\), gives \(\grad S(u)=-2su+\grad s\). Both tails are bounded by geometric series.
+\end{proof}
+
+The quadratic term is \(-\frac12(\nu\cdot x)^2+3s^2(u\cdot x)^2-\frac32s^2\abs x^2\), with \(x=\delta\ell\) and \(\nu=n/(cd)\).
+
+\begin{proof}[Proof of \cref{prop:weak}]
+Write \(s=\tilde s+C_0/(m\cdot u)^2\) with \(\tilde s\) in a complement of the ambiguity line. The profiled information does not exceed the squared norm of the derivative of the data along any direction with \(\dot C_0=1\). Along \(\dot s=1/(m\cdot u)^2\) the linear term of \cref{eq:linear} contributes only a constant common to the \(K\) LEDs, because \(\ell_j\cdot m\) does not depend on \(j\), and the albedo absorbs it. The remainder is analytic in \((e,s,\grad s)\) and its expansion in \(e\) starts at degree two, as do its derivatives in \((s,\grad s)\), which are therefore \(O(\delta^2)\). The second claim is \cref{thm:gauge}(a), quantified in \cref{thm:staggered}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:blind}]
+For \(\ell=e^{i\varphi}\) the log-signal is \(a_0+\Rea(\bar q_We^{i\varphi})\delta+\Rea(\bar ae^{2i\varphi})\delta^2+O(\delta^3)\), and the albedo absorbs harmonic \(0\). Since \((x\cdot e^{i\varphi})^2=\frac12\abs x^2+\frac12\Rea(\bar x^2e^{2i\varphi})\), \(a=-\frac14\nu_W^2+\frac32s^2u_W^2\). The two free components of the tangent plane are eliminated by fitting harmonic \(1\), that is, by keeping \(q_W=3su_W+\nu_W\) fixed. Then \(\frac{da}{ds}=\frac32u_W(\nu_W+2su_W)\) and, as \(\nu=s(-u+\grad\log d)\), \(s\frac{da}{ds}=s^2\Xi\). In a regular ring with \(K\ge5\) the harmonics \(0,\pm1,\pm2\) are orthogonal and the mean of \(\Rea(\cdot)^2\) is \(\frac12\abs\cdot^2\). For \(K=4\), \(e^{2i\varphi_j}=\pm e^{2i\varphi_0}\) and the stated real part survives. For \(K=3\) there are three data and four unknowns, and the Jacobian in albedo and tangent plane has rank three for small \(\delta\), so the information is exactly zero. On a cylinder \(\grad\log d=-\cot\theta\,e_\theta\), \(u_W=\sin\theta\) and \((e_\theta)_W=\cos\theta\), so \(u_W(u+\grad\log d)_W=\sin^2\theta-\cos^2\theta\).
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:planar}]
+\(\tr M_c=\sum w_j\abs{\ell_j}^2-\abs{\bar\ell}^2\le1\). For \(M_c\succeq0\) of order two, \(\lambda_{\min}\le\frac12\tr M_c\), \(\det M_c\le\frac14(\tr M_c)^2\) and \(\tr M_c^{-1}\ge4/\tr M_c\), with equality if and only if \(M_c\) is a multiple of the identity. \(M_c=\frac12I\) is equivalent to \cref{eq:planar}. \(K=2\) has rank one. For \(K=3\) with arbitrary weights, the rows \(\sqrt{w_j}(1,\sqrt2\cos\varphi_j,\sqrt2\sin\varphi_j)\) form a square matrix with orthonormal columns by \cref{eq:planar}; it is orthogonal, its rows are unit vectors and \(3w_j=1\). For equal weights let \(z_j=e^{i\varphi_j}\). By \cref{eq:planar} the power sums \(p_1,p_2\) vanish, hence \(e_1=e_2=0\), and on the circle \(e_{K-k}=e_K\bar e_k\). For \(K=3\), \(z^3=e_3\). For \(K=4\), \(e_3=0\) and \(z^4=-e_4\). For \(K=5\), \(e_4=e_3=0\) and \(z^5=e_5\). For \(K=6\), \(e_5=e_4=0\) and \(z^6-e_3z^3+e_6\) factors into two equilateral triangles.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:gains}]
+Suppose \(\ell\cdot\grad C(u)=\beta(\ell)\) for \(\ell\in W\) and \(u\in\Omega\). If \(\dim W=2\), \(\grad C=\abs x^{-3}(\boldsymbol\beta+\kappa m)\) on the cone, with \(\boldsymbol\beta\in W\) and \(\kappa\) homogeneous of degree zero; dimension three reduces to this case on the planes of \(W\). The curl vanishes: \(-3\abs x^{-5}x\times\boldsymbol\beta+\grad(\abs x^{-3}\kappa)\times m=0\). Taking the scalar product with \(m\), \(m\cdot(x\times\boldsymbol\beta)=0\) on an open set, so \(\boldsymbol\beta\) is parallel to \(m\); as \(\boldsymbol\beta\in W\perp m\), \(\boldsymbol\beta=0\). If \(\dim W=1\), \(W=\Span m\), the function \(C=\beta\,(m\cdot x)/(\abs{x_\perp}^2\abs x)\) is \((-2)\)-homogeneous and satisfies \(m\cdot\grad C=\beta\abs x^{-3}\).
+\end{proof}
+
+\section{Formal verification}\label{app:lean}
+
+The development uses Lean~4.20.0 and Mathlib \cite{demoura21,mathlib20}. It contains \nLeanTheorems{} theorems; \nLeanAudited{} exported results are audited with \texttt{\#print axioms} and depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. There are no \texttt{sorry}, \texttt{admit} or \texttt{native\_decide}. \Cref{tab:lean} states exactly what is covered. Everything else is proved on paper only; this includes \cref{prop:mean,thm:brdf}, parts (b) and (c) of \cref{thm:band}, the Perron argument, the multipole series, parts (a) and (b) of \cref{thm:minimax}, \cref{prop:linear,prop:gains,prop:weak,thm:blind,thm:staggered,thm:pose,prop:sh}, and the uniqueness claims of \cref{thm:planar}.
+
+\begin{table}[ht]
+\centering\small
+\caption{Coverage of the formalisation (namespace \texttt{EndoGauge}).}\label{tab:lean}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Statement & Declarations & Coverage\\
+\midrule
+\Cref{lem:hj} & \texttt{cos\_incidence}, \texttt{hamilton\_jacobi} & Complete\\
+Global scale & \texttt{signal\_scale}, \texttt{multiview\_scale\_gauge} & Complete, any family of poses and points\\
+\Cref{thm:polar} & \texttt{polarization} & Complete\\
+\Cref{thm:closed} & \texttt{ghost\_colon\_same\_image}, \texttt{ghost\_implicit}, \texttt{profile\_recovered} & Complete, arbitrary profile, derivatives verified\\
+\Cref{thm:band}(a) & \texttt{band\_upper} & Comparison along a meridian; Fubini and existence of \(v_\up\) not formalised\\
+\Cref{thm:bounds} & \texttt{contraction\_identity} & Identity \cref{eq:contraction} only\\
+\Cref{prop:magnify} & \texttt{depth\_sq\_le} & Complete, Lambertian case\\
+\Cref{thm:selection}(b) & \texttt{maximal\_minimises\_smoothness} & Discrete version, any finite family of pixels\\
+Zero-loss map & \texttt{photometric\_loss\_zero} & Complete\\
+\Cref{thm:multipole} & \texttt{irradiance\_offset} & Exact factorisation in \(\delta/d\) only\\
+\Cref{thm:information} & \texttt{interaction\_energy\_le}, \texttt{interaction\_energy\_attained} & Complete as a least-squares problem\\
+\Cref{thm:minimax}(c) & \texttt{scale\_indistinguishable\_iff} & Complete in the linearised model\\
+\Cref{thm:gauge}(a,\,b) & \texttt{noncoplanar\_no\_gauge}, \texttt{coplanar\_gauge}, \texttt{coplanar\_gauge\_realised} & Complete for (a) and (b)\\
+\Cref{thm:planar} & \texttt{planar\_design\_bound}, \texttt{equilateral\_optimal} & Bound and the case \(K=3\)\\
+\Cref{prop:cert} & \texttt{BudgetAction.cycle\_certificate}, \texttt{linearBudget} & Complete, with a nontrivial instance\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Certified constants}\label{app:arb}
+
+Constants quoted in the theory sections are enclosed with ball arithmetic \cite{johansson17} at 160 bits: the band of \cref{thm:band}, by validated integration of the meridian equation with Taylor models, and the fact that \cref{eq:bounds} contains it; the incidences and biases that follow \cref{prop:magnify,cor:bias}; the standard deviation of scale and its local exponent for eight synthetic configurations, all within \(0.05\) of \(1\) or \(2\) except the lateral single LED, at \(\nArbLateral\); the single-pixel information of the flat ring and the staggered square; and the lower bound \cref{eq:bessel}. All \nArbChecks{} checks pass. The rest of the numbers in \cref{sec:exp} are ordinary floating-point results.
+
+\section{Reproducibility}\label{app:repro}
+
+Every number in this article that comes from a computation is a macro generated from the result files, and a script regenerates them and fails if the text contains an undeclared literal. The campaign refuses to run or to be analysed if the hash of the protocol, the configuration, the data manifest or any of the files involved differs from the frozen value. The datasets are downloaded by a script that checks the published hashes. The repository contains the code, the Lean development, the frozen protocol, the raw results, and a log of discarded hypotheses.

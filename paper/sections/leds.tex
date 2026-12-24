@@ -1,0 +1,82 @@
+\section{Separately fired LEDs: residual ambiguity and design}\label{sec:leds}
+
+Now \(K\) sources at \(\delta\ell_j\) are fired one at a time from the same pose with the same gain. The albedo is free at each pixel. Let \(s=1/d\), let \(S(x)=s(x/\abs x)/\abs x^2\) be its \((-2)\)-homogeneous extension and let \(\mathcal C_\Omega\) be the open cone over \(\Omega\).
+
+\begin{proposition}[Linearisation with explicit remainder]\label{prop:linear}
+With \(e=\delta\ell/d\) and \(r=\abs e<c\),
+\begin{equation}\label{eq:linear}
+\log\frac{F(e)}{F(0)}=\delta\,\ell\cdot q(u)+\mathrm{Rem},\qquad q=2su-\grad s=-\grad S(u),
+\end{equation}
+and \(\abs{\mathrm{Rem}}\le\frac{3r^2}{2(1-r)}+\frac{(r/c)^2}{2(1-r/c)}\).
+\end{proposition}
+
+The proof is in \cref{app:proofs}. To first order, log-ratios are directional derivatives of \(S\): \(\log(I_i/I_j)\approx-\delta(\ell_i-\ell_j)\cdot\grad S\). The albedo has disappeared, as in \cite{mecca14,queau18}, and the problem is linear in \(S\). What remains undetermined is a matter of linear algebra.
+
+\begin{theorem}[What ratios leave undetermined]\label{thm:gauge}
+Let \(W=\Span\{\ell_i-\ell_j\}\). Two inverse depths \(s\) and \(s+C\), \(C\in C^1\), have the same first-order ratios if and only if the homogeneous extension of \(C\) has gradient orthogonal to \(W\) on \(\mathcal C_\Omega\). Consequently:
+\begin{enumerate}[label=(\alph*)]
+\item\lean{} If \(\dim W=3\) (non-coplanar sources, \(K\ge4\)), then \(C=0\), and \(s=\frac12u\cdot q\) pixel by pixel.
+\item\lean{} If \(\dim W=2\) with unit normal \(m\) (coplanar, not collinear, \(K\ge3\)), then \(C(x)=C_0/(m\cdot x)^2\): one parameter, with \(C_0=0\) if \(\Omega\) meets the plane \(m\cdot x=0\). For LEDs on the front face of the instrument, \(\frac1d\mapsto\frac1d+\frac{C_0}{\cos^2\theta}\).
+\item If \(\dim W=1\) (in particular \(K=2\)), the ambiguity is infinite-dimensional: if \(\bar\Omega\) does not contain the direction of \(W\), it includes \(\gamma(\psi)/\abs{x_\perp}^2\) for every \(\gamma\in C^1\), with \(x_\perp\) the projection orthogonal to \(W\) and \(\psi\) its polar angle.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The criterion is \cref{eq:linear} and the homogeneity of \(\grad C\). (a) \(\grad C=0\) and Euler's relation \(x\cdot\grad C=-2C\) give \(C=0\); likewise \(u\cdot q=2s\). (b) \(\grad C=\kappa m\), and Euler gives \(\kappa(m\cdot x)=-2C\), so \(\grad[(m\cdot x)^2C]=(m\cdot x)\,m\,[2C+\kappa(m\cdot x)]=0\). Thus \((m\cdot x)^2C\) is constant on the connected cone, and the constant vanishes if \(m\cdot x\) does somewhere. (c) The function is \((-2)\)-homogeneous and constant along \(W\).
+\end{proof}
+
+Adding LEDs to a flat ring, or using several radii in the same plane, does not remove the parameter \(C_0\); moving one LED out of the plane does. The second order breaks the tie only weakly.
+
+\begin{proposition}[Weak help from the second order]\label{prop:weak}
+For coplanar LEDs and an arbitrary surface, the Fisher information on \(C_0\) in any finite set of pixels is \(O(\delta^4)\). If \(\dim W=3\), the information on \(s(u)\) at each pixel is \(\Theta(\delta^2)\).
+\end{proposition}
+
+The same mechanism, at a single pixel, produces a direction in which a flat ring is blind.
+
+\begin{theorem}[Pixelwise information and blind angle]\label{thm:blind}
+Let the LEDs form a regular ring of radius \(\delta\) in the plane \(z=0\), with total exposure fixed and shared equally, and let albedo and tangent plane be free at the pixel. Identify vectors of the plane with \(\mathbb C\) and write \((\cdot)_W\) for the projection. Put
+\begin{equation}\label{eq:xi}
+\Xi=\tfrac32\,u_W\,(u+\grad\log d)_W .
+\end{equation}
+To leading order, the information on \(\log d\) is \(0\) (exactly) for \(K=3\); \(\sigma^{-2}(\delta/d)^4\Rea(\bar\Xi e^{2i\varphi_0})^2\) for \(K=4\), with \(\varphi_0\) the phase of the ring; and \(\frac12\sigma^{-2}(\delta/d)^4\abs\Xi^2\) for every \(K\ge5\). For a cylinder \(\abs\Xi=\frac32\abs{\cos2\theta}\): the pixel at \(45^\circ\), where \(z=R\), carries no depth information.
+\end{theorem}
+
+\begin{theorem}[Best coplanar constellation]\label{thm:planar}
+For LEDs in the unit disk of a plane with exposure weights \(w_j>0\), \(\sum w_j=1\), the information on \(q_W\) is \(\sigma^{-2}\delta^2M_c\) with \(M_c=\sum w_j(\ell_j-\bar\ell)(\ell_j-\bar\ell)\T\). Then \(\lambda_{\min}(M_c)\le\frac12\)\lean, \(\det M_c\le\frac14\) and \(\tr M_c^{-1}\ge4\), with equality in all three if and only if
+\begin{equation}\label{eq:planar}
+\abs{\ell_j}=1,\qquad\sum_jw_j\ell_j=0,\qquad\sum_jw_je^{2i\varphi_j}=0 .
+\end{equation}
+Two LEDs give \(\lambda_{\min}=0\). For \(K=3\) the only solution is the equilateral triangle with equal weights. With equal weights, \(K=4\) and \(K=5\) admit only the regular polygon and \(K=6\) any two equilateral triangles. The optimal value does not depend on \(K\ge3\).
+\end{theorem}
+
+At a fixed exposure budget three LEDs are therefore as good as thirty for the in-plane components. The component along the axis needs relief.
+
+\begin{theorem}[Staggered optimum]\label{thm:staggered}
+For non-coplanar LEDs, with albedo and tangent plane free at the pixel,
+\begin{equation}\label{eq:stag}
+\std(\log d)=\frac{\sigma d}{2\delta}\sqrt{u\T M_c^{-1}u}\;(1+O(\delta/d)).
+\end{equation}
+If \(\abs{(\ell_j)_W}\le1\) and \(\abs{\ell_{j,z}}\le h\), the azimuthal average of \(u\T M_c^{-1}u\) at colatitude \(\theta\) satisfies
+\begin{equation}\label{eq:stagbound}
+\langle u\T M_c^{-1}u\rangle_\varphi\ \ge\ 2\sin^2\theta+\frac{\cos^2\theta}{h^2},
+\end{equation}
+with equality for all \(\theta\) if and only if \(M_c=\operatorname{diag}(\frac12,\frac12,h^2)\). Four LEDs are necessary, and a square with alternating heights \(+h,-h,+h,-h\) attains equality.
+\end{theorem}
+\begin{proof}
+\(q\) is observed with covariance \(\sigma^2\delta^{-2}M_c^{-1}\) and \(s=\frac12u\cdot q\). Write \(M_c\) in blocks \(M_{WW}\), \(m\), \(M_{zz}\). By Schur complements \((M_c^{-1})_{WW}\succeq M_{WW}^{-1}\) and \((M_c^{-1})_{zz}\ge M_{zz}^{-1}\), with equality if and only if \(m=0\). The azimuthal average is \(\frac12\sin^2\theta\tr(M_c^{-1})_{WW}+\cos^2\theta(M_c^{-1})_{zz}\). \Cref{thm:planar} gives \(\tr M_{WW}^{-1}\ge4\), and \(M_{zz}\le h^2\) as the variance of a variable in \([-h,h]\). With \(K\le3\), \(\rank M_c\le2\). For the alternating square \(\sum_j(-1)^je^{ij\pi/2}=0\), so \(m=0\), and \(M_{zz}=h^2\).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{leds}
+\caption{(a) The four-LED constellation of \cref{thm:staggered}. (b) Standard deviation of depth from one pixel at \(1\%\) noise, \(\delta=3\)~mm, \(R=20\)~mm: formulas (lines) and the exact model (dots, root mean square over azimuth). (c) Median error of the diameter of simulated polyps with \(95\%\) interval, after whole-surface reconstruction with \(10\%\) albedo texture (\cref{sec:exp1}); the co-located LED has known radiometry.}\label{fig:leds}
+\end{figure}
+
+For \(\delta=3\)~mm, \(h=\delta/2\) and \(R=20\)~mm, ball arithmetic certifies that staggering reduces the single-pixel standard deviation by factors of \(\nGainThirty\) at \(30^\circ\) and \(\nGainSixty\) at \(60^\circ\); at \(45^\circ\) the leading term of the flat ring vanishes altogether (\cref{fig:leds}b).
+
+\begin{proposition}[Unknown relative gains]\label{prop:gains}
+Let \(\beta_j\) be constant unknown relative log-gains of the LEDs and \(s\in C^2\). They are identifiable to first order if \(\dim W\ge2\) and are not if \(\dim W=1\).
+\end{proposition}
+
+\begin{remark}[Colour multiplexing]\label{rem:colour}
+Assigning one colour channel to each LED removes latency, but the albedo becomes \(\rho_j(u)\): \(K-1\) new unknowns per pixel, as many as there are ratios. Pixelwise information is zero unless the chromaticity of the tissue is constrained. Time multiplexing and colour multiplexing exchange a registration problem for a colour assumption.
+\end{remark}

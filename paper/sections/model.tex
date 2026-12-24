@@ -1,0 +1,86 @@
+\section{Model and spherical reduction}\label{sec:model}
+
+The camera centre is the origin. A viewing direction is \(u\in\Omega\subset\Sph^2\), with \(\Omega\) a connected domain with Lipschitz boundary, and the visible surface is the radial graph \(X(u)=d(u)u\), \(d>0\) locally Lipschitz. Where \(d\) is differentiable, \(n\) is the unit normal towards the camera and \(c=\cos\alpha=n\cdot(-u)>0\), with \(\alpha\) the angle of incidence.
+
+We assume (H1) Lambertian reflectance with albedo \(\rho\), (H2) isotropic point sources with inverse-square decay, (H3) no interreflections or ambient light, and (H4) known vignetting and camera response, already removed. A source of power \(P\) at \(x\in\R^3\), with gain \(g\), produces
+\begin{equation}\label{eq:model}
+I(u)=A\,\frac{\max\{0,n\cdot(x-X)\}}{\abs{x-X}^3},\qquad A=\frac{Pg\rho}{\pi}.
+\end{equation}
+With a co-located source, \(x=0\), this is \(I=A\,c/d^2\) and a radial graph casts no shadows. Assumption (H1) is relaxed in \cref{thm:brdf}; the effect of violating (H1) and (H3) is discussed in \cref{sec:discussion}. By \cref{eq:model}, \(I\) at a surface point depends on the position of the source and not on that of the camera.
+
+\paragraph{One image, several images.} \Cref{sec:ghosts,sec:band} concern one image, or a camera that does not move. In a rigid scene with trackable texture, parallax determines shape and motion up to a common scale, and what is left for photometry to decide is that scale (\cref{sec:scale}). Parallax is weak in textureless folds and in slow advance along a lumen, and in a deforming scene it no longer separates camera from tissue (\cref{sec:deform}). \Cref{sec:leds} asks what modulated light can do from a single pose.
+
+Statements marked \lean{} are formalised in Lean~4, with the coverage detailed in \cref{app:lean}.
+
+\begin{lemma}[Image equation; {\cite{prados05}, \cite[eq.~(3.6)]{breuss12}}\lean]\label{lem:hj}
+Let \(v=d^2/2\), \(Q=A/I\), and let \(\grad\) be the gradient on \(\Sph^2\). At every point of differentiability, \(c=(1+\abs{\grad\log d}^2)^{-1/2}\) and
+\begin{equation}\label{eq:hj}
+\abs{\grad v}^2+4v^2=Q^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(e\in T_u\Sph^2\), \(\partial_eX=(\partial_ed)u+d\,e\), and \(N=d\,u-\grad d\) satisfies \(N\cdot\partial_eX=0\). Hence \(n=-N/\abs N\) and \(c=d/\abs N\) with \(\abs N^2=d^2+\abs{\grad d}^2\). Then \(Q=d^2/c\) gives \(Q^2=d^4+d^2\abs{\grad d}^2=4v^2+\abs{\grad v}^2\).
+\end{proof}
+
+We use the following reading of \cref{eq:hj}. If \(G\) is the \((-2)\)-homogeneous extension \(G(x)=2v(x/\abs x)/\abs x^2\), the surface is \(\{G=1\}\) and
+\begin{equation}\label{eq:homog}
+\abs{\grad G(u)}=2Q(u)\quad(u\in\Omega),
+\end{equation}
+because at \(\abs x=1\) the radial derivative is \(-4v\) and the tangential part is \(2\grad v\). Also \(2v=Qc\le Q\), with equality exactly at normal incidence, a bound already in \cite[eq.~(3.12)]{breuss12}.
+
+The global map \((d,A)\mapsto(\lambda d,\lambda^2A)\) preserves the image\lean. That ambiguity is known, one-dimensional, and disappears if \(A\) is calibrated. The ones below do not.
+
+\section{Ghost lumens: distinct surfaces, one image}\label{sec:ghosts}
+
+\begin{theorem}[Polarisation\lean]\label{thm:polar}
+Let \(a,b\in C^1(\Omega)\) with \(a>\abs b\). The surfaces \(v_\pm=a\pm b\) have the same image with the same \(A\) if and only if
+\begin{equation}\label{eq:polar}
+\inner{\grad a}{\grad b}+4ab=0,
+\end{equation}
+that is, if and only if the homogeneous extensions satisfy \(\grad G_a\cdot\grad G_b=0\).
+\end{theorem}
+\begin{proof}
+\(Q_+^2-Q_-^2=4\inner{\grad a}{\grad b}+16ab\), and the computation behind \cref{eq:homog} gives \(\grad G_a\cdot\grad G_b=16ab+4\inner{\grad a}{\grad b}\).
+\end{proof}
+
+The nonlinear question becomes a search for two homogeneous functions with orthogonal gradients. A cylinder and a function of azimuth divided by \(z^2\) are such a pair.
+
+\begin{theorem}[Closed-form ghost lumens\lean]\label{thm:closed}
+Let \(0<\theta_{\min}<\theta_{\max}<\pi/2\), \(R>0\) and \(g\in C^1(\Sph^1)\) with \(\norm g_\infty<R^2\cot^2\theta_{\max}\). The two surfaces
+\begin{equation}\label{eq:closed}
+\frac{R^2}{x^2+y^2}\pm\frac{g(\varphi)}{z^2}=1,\qquad\theta_{\min}\le\theta\le\theta_{\max},
+\end{equation}
+are positive radial graphs with the same image for the same constant \(A\), and
+\begin{equation}\label{eq:closedQ}
+Q^2=\frac{R^4}{\sin^6\theta}+\frac{g^2}{\cos^6\theta}+\frac{g'^2}{4\sin^2\theta\cos^4\theta}.
+\end{equation}
+The map \(g\mapsto(v_+,v_-)\) is injective, so the set of pairs contains a ball of an infinite-dimensional Banach space.
+\end{theorem}
+\begin{proof}
+\(G_a=R^2/(x^2+y^2)\) and \(G_b=g(\varphi)/z^2\) are \((-2)\)-homogeneous. In cylindrical coordinates \((\varrho,\varphi,z)\), \(\grad G_a\) is parallel to \(e_\varrho\), while \(\grad G_b=\frac{g'}{\varrho z^2}e_\varphi-\frac{2g}{z^3}e_z\) has no component along \(e_\varrho\). \Cref{thm:polar} applies. On the sphere \(2a=R^2/\sin^2\theta\) and \(2b=g/\cos^2\theta\), so \(a>\abs b\) is \(\abs g<R^2\cot^2\theta\), which holds on the whole annulus. Adding \(4a^2+a_\theta^2=R^4/\sin^6\theta\), \(4b^2+b_\theta^2=g^2/\cos^6\theta\) and \(b_\varphi^2/\sin^2\theta\) gives \cref{eq:closedQ}. Finally \(g=(v_+-v_-)\cos^2\theta\).
+\end{proof}
+
+At depth \(z\) the two lumens have radii \(R(1\mp g(\varphi)/z^2)^{-1/2}\): where one bulges the other narrows, and both tend to the cylinder as \(z\) grows (\cref{fig:ghosts}). With \(g\) constant they are surfaces of revolution, one widening and one narrowing towards the camera. The construction does not rely on the cylinder.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{ghosts}
+\caption{Two lumens with identical images. (a,\,b) The surfaces \cref{eq:closed} for \(R=20\)~mm and a three-lobed profile \(g\); black curves are sections at constant depth. (c) Their common image, with the same constant albedo, source power and gain. (d) Sections at \(z=16\)~mm.}\label{fig:ghosts}
+\end{figure}
+
+\begin{proposition}[Arbitrary mean surface]\label{prop:mean}
+Let \(a\in C^2(\Omega)\) be positive without critical points and let \(\Gamma\subset\Omega\) be a \(C^1\) curve met exactly once and transversally by each orbit of \(\grad a\). For every \(b_0\in C^1(\Gamma)\) there is a unique \(b\in C^1(\Omega)\) that satisfies \cref{eq:polar} with \(b|_\Gamma=b_0\). If \(\sup_\Omega\abs b/a<1\), then \(a\pm b\) is a ghost pair.
+\end{proposition}
+\begin{proof}
+Along \(\dot\gamma=\grad a(\gamma)\), \cref{eq:polar} reads \(\frac{d}{dt}b(\gamma)=-4ab\), so \(b=b_0\exp(-4\int a\,dt)\). The flow of a \(C^1\) field is \(C^1\) and transversality makes \((t,\Gamma)\) a \(C^1\) coordinate system.
+\end{proof}
+
+The pairs above share an image that depends on \(g\). One can also fix the image first, and drop the Lambertian assumption.
+
+\begin{theorem}[Prescribed image, general co-located reflectance]\label{thm:brdf}
+Let \(I=A\,f(c)/d^2\) with \(f\in C^2((0,1))\) and \(f'>0\). Let \(\bar v\in C^3\) be axisymmetric with \(\bar v_\theta<0\) on a closed annulus \(\mathcal A=[\theta_{\min},\theta_{\max}]\times\Sph^1\), with image \(\bar I\). There is \(\varepsilon>0\) such that for every \(h\in C^2(\Sph^1)\) with \(\norm h_{C^2}<\varepsilon\) there is exactly one \(C^2\) solution on \(\mathcal A\) with \(v_\theta<0\), image \(\bar I\) and \(v(\theta_{\max},\cdot)=\bar v(\theta_{\max})+h\).
+\end{theorem}
+
+The proof, by characteristics, is in \cref{app:proofs}. A Lambertian term plus a co-located specular lobe that increases with \(c\) satisfies the hypothesis. The infinite-dimensional ambiguity is therefore not an artefact of assumption (H1); the closed form \cref{eq:closed} and the constants of the next section are. Known vignetting multiplies all images of a family equally and changes nothing.
+
+It is elementary that a first-order equation has, locally, one solution for each choice of Cauchy data, so the mere existence of many solutions near a point is no surprise. \Cref{thm:closed,thm:brdf} add three things. The surfaces are smooth on a whole annulus of the field of view and close up around the lumen, where characteristics could have crossed. The first family is explicit. And, as the next section shows, the set of solutions has computable extremes.

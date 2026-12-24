@@ -1,0 +1,256 @@
+{
+ "abstract.tex": {
+  "45": {
+   "n": 1,
+   "why": "theorem: blind angle of the cylinder"
+  }
+ },
+ "appendix.tex": {
+  "4.20": {
+   "n": 1,
+   "why": "Lean version"
+  },
+  "0.05": {
+   "n": 1,
+   "why": "interval checked in arb_certificates.json (exponent_inside)"
+  }
+ },
+ "band.tex": {
+  "60": {
+   "n": 2,
+   "why": "rim angles of the certified table"
+  },
+  "50": {
+   "n": 1,
+   "why": "angle of the certified table"
+  },
+  "4": {
+   "n": 1,
+   "why": "lesion size of the example"
+  },
+  "10": {
+   "n": 2,
+   "why": "clinical threshold"
+  },
+  "45": {
+   "n": 1,
+   "why": "rim angle"
+  },
+  "70": {
+   "n": 1,
+   "why": "rim angle"
+  }
+ },
+ "deform.tex": {
+  "10": {
+   "n": 1,
+   "why": "injected scale error",
+   "config": [
+    "bench3.errors.1.1*100"
+   ]
+  }
+ },
+ "discussion.tex": {
+  "10": {
+   "n": 1,
+   "why": "illustrative camera speed, used in make_numbers.py"
+  },
+  "3": {
+   "n": 1,
+   "why": "LED offset",
+   "config": [
+    "bench1.delta"
+   ]
+  },
+  "4.0": {
+   "n": 1,
+   "why": "licence version"
+  }
+ },
+ "experiments.tex": {
+  "95": {
+   "n": 1,
+   "why": "confidence level fixed in the protocol"
+  },
+  "14": {
+   "n": 1,
+   "why": "largest polyp",
+   "config": [
+    "bench1.band_diameter.1"
+   ]
+  },
+  "2": {
+   "n": 1,
+   "why": "half-width around the threshold, analyse_phase4.py"
+  },
+  "10": {
+   "n": 7,
+   "why": "clinical threshold; albedo texture; specular lobe; outlier fraction; scale and stretch errors",
+   "config": [
+    "bench1.albedo_std.1*100",
+    "bench2.specular.0*100",
+    "bench3.errors.5.1*100",
+    "bench4.stretches.0*100"
+   ]
+  },
+  "1": {
+   "n": 1,
+   "why": "image noise",
+   "config": [
+    "bench1.sigma*100"
+   ]
+  },
+  "3": {
+   "n": 3,
+   "why": "LED offset in mm; normal error in degrees",
+   "config": [
+    "bench1.delta",
+    "thresholds.H2.3_delta",
+    "bench2.normal_error_deg"
+   ]
+  },
+  "0.05": {
+   "n": 1,
+   "why": "range of the efficiency test",
+   "config": [
+    "thresholds.H2.2_crlb_max"
+   ]
+  },
+  "40": {
+   "n": 1,
+   "why": "visible length",
+   "config": [
+    "bench3.visible"
+   ]
+  },
+  "320": {
+   "n": 2,
+   "why": "longest hidden length",
+   "config": [
+    "bench3.ells.3"
+   ]
+  },
+  "0.1": {
+   "n": 2,
+   "why": "point noise in mm; budget",
+   "config": [
+    "bench3.noise",
+    "thresholds.H3.6_budget"
+   ]
+  },
+  "20": {
+   "n": 3,
+   "why": "tube radius in mm; radius error in %",
+   "config": [
+    "bench4.R",
+    "bench4.depth_errors.3*100"
+   ]
+  },
+  "24": {
+   "n": 2,
+   "why": "long path",
+   "config": [
+    "bench4.baselines.1"
+   ]
+  },
+  "4": {
+   "n": 1,
+   "why": "short path",
+   "config": [
+    "bench4.baselines.0"
+   ]
+  },
+  "1.5": {
+   "n": 1,
+   "why": "pose noise",
+   "config": [
+    "bench4.pose_noises.1"
+   ]
+  }
+ },
+ "intro.tex": {
+  "10": {
+   "n": 1,
+   "why": "clinical threshold of the cited guideline"
+  },
+  "45": {
+   "n": 1,
+   "why": "theorem: blind angle of the cylinder"
+  },
+  "1": {
+   "n": 1,
+   "why": "quoted from EndoMetric, fig. 2"
+  },
+  "5": {
+   "n": 1,
+   "why": "quoted from EndoMetric, fig. 2"
+  },
+  "3": {
+   "n": 1,
+   "why": "quoted from EndoMetric, sec. 5"
+  }
+ },
+ "leds.tex": {
+  "45": {
+   "n": 2,
+   "why": "theorem: blind angle"
+  },
+  "1": {
+   "n": 1,
+   "why": "noise of the certified example",
+   "config": [
+    "bench1.sigma*100"
+   ]
+  },
+  "3": {
+   "n": 2,
+   "why": "LED offset",
+   "config": [
+    "bench1.delta"
+   ]
+  },
+  "20": {
+   "n": 2,
+   "why": "tube radius of the certified example"
+  },
+  "95": {
+   "n": 1,
+   "why": "confidence level"
+  },
+  "10": {
+   "n": 1,
+   "why": "albedo texture",
+   "config": [
+    "bench1.albedo_std.1*100"
+   ]
+  },
+  "30": {
+   "n": 1,
+   "why": "certified angle"
+  },
+  "60": {
+   "n": 1,
+   "why": "certified angle"
+  }
+ },
+ "model.tex": {
+  "20": {
+   "n": 1,
+   "why": "figure parameter, make_figures.py"
+  },
+  "16": {
+   "n": 1,
+   "why": "figure parameter, make_figures.py"
+  }
+ },
+ "scale.tex": {
+  "2": {
+   "n": 2,
+   "why": "noise and bound of bench 2",
+   "config": [
+    "bench2.sigma*100",
+    "bench2.eps*100"
+   ]
+  }
+ }
+}

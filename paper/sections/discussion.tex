@@ -1,0 +1,24 @@
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{Does an exact Lambertian ambiguity matter in practice?} Mucosa is wet, folds reflect light onto one another and learned priors carry information that \cref{eq:model} ignores. Four remarks delimit the answer. First, a co-located specular lobe does not remove the ambiguity (\cref{thm:brdf}); it only changes its shape. Secondly, highlights away from normal incidence and interreflections do break the exact equality of images, but they do so through terms that a method must model to exploit. An estimator that treats them as noise cannot separate surfaces whose images differ by less than the unmodelled terms, a larger family than the exact ghosts. Thirdly, a prior does resolve the ambiguity. \Cref{thm:selection} shows how the simplest one does it, always in the same direction and at any weight. The result does not say that priors are harmful; it says that within the band the answer is theirs and not the image's. Fourthly, the band is narrow where many applications operate. Far down the lumen depth is nearly determined, and with calibrated radiometry a single co-located LED measured polyps to within a few percent (\cref{sec:exp1}). The ambiguity is severe near the rim, at grazing incidence, and whenever albedo or gain is unknown.
+
+\paragraph{Can the LEDs be modulated?} Endoscopic prototypes with sources alternated in synchrony with the sensor exist \cite{parot13}, so the question is not whether but at what cost. Alternating costs motion between frames. A camera moving at \(10\)~mm/s and recording at \(60\) frames per second advances \(\nMotionStep\)~mm between frames, \(\nMotionFrac\%\) of an offset of \(3\)~mm. By \cref{rem:motion} that is the relative error in the first-order data if the motion is ignored, and additional baseline if it is estimated. Tissue motion over the cycle has no such remedy. Colour multiplexing removes the latency at the price of an assumption on chromaticity (\cref{rem:colour}). Relative gains need not be calibrated if the LEDs are not collinear (\cref{prop:gains}). The staggered design also needs relief at the tip of the instrument; our analysis ignores the shadows that such relief may cast and the constraints of sealing and cleaning.
+
+\paragraph{What the scale law suggests.} Firing a ring at once cancels the dipole. The same LEDs with unequal powers, or fired in turn, keep it. If hardware is fixed, one close approach to the wall contributes more information on scale than many distant views (\cref{sec:exp2}).
+
+\paragraph{Limitations.}
+\begin{itemize}
+\item No experiment uses real images. The photometry is simulated with the model whose consequences are studied, so the campaign tests the theory on realistic geometry and motion, and not the adequacy of the model for tissue.
+\item The scanned data are two silicone colons. The intervals do not describe variability between patients.
+\item \Cref{thm:band,thm:bounds} require an axisymmetric image, and all upper bounds assume continuity along meridians. Folds that occlude break them.
+\item The information in \cref{thm:information} assumes known shape and relative poses. It is an upper bound on what a SLAM system can extract.
+\item The results of \cref{sec:leds} are leading-order in \(\delta/d\), with the explicit remainder of \cref{prop:linear}.
+\item \Cref{thm:pose} is linear elasticity. It does not describe folding, contact or large deformations, and the budget must come from physiology or from data.
+\item \Cref{prop:sh} treats one primitive and a planar texture.
+\end{itemize}
+
+\section{Conclusion}
+
+Images from a camera with a co-located light determine a scene up to an infinite-dimensional family of surfaces, narrow far from the camera and wide near it. Smoothness does not resolve that ambiguity neutrally: it always chooses the farthest surface. Metric scale is recoverable from offset sources, but fusing a symmetric ring squares the difficulty. Four LEDs at two heights, fired in turn, remove the photometric ambiguity to first order without priors. The ambiguity between camera motion and motion of the tissue remains in every case, and only anchoring and a deformation budget bound it. These statements concern the image model, and extending them to interreflections and to real tissue is the main open step.
+
+\paragraph{Data and code.} The scanned data are available from their authors under a CC~BY~4.0 licence \cite{defcol} and are not redistributed. Code, proofs, protocol and results are in the accompanying repository.

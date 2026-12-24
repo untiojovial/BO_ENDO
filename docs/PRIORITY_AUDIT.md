@@ -19,7 +19,7 @@ La especificación contiene atribuciones que no resisten el contraste con las fu
 | A-07 | LightDepth predice albedo sin restricciones | Fija el canal *Value* del albedo (`V = 100`) y predice solo tono y saturación. La ambigüedad albedo–profundidad **no actúa libremente** en ese método | arXiv:2308.10525, §3.2, T |
 | A-08 | Se omite EndoMetric | Iranzo, Batlle, Tardós y Montiel estiman escala métrica con la línea de base cámara–luz. Es el **antecedente directo del Pilar 2** | arXiv:2410.15065 (MICCAI 2025), T |
 | A-09 | Se omite Wang y Miller | Demuestran la ventana de identificabilidad de 3DGS según el grado de armónicos esféricos. Es el **antecedente directo del Teorema 3C** | arXiv:2608.30054, T |
-| A-10 | Se omite Okatani y Deguchi | *Shape from shading* para endoscopio con la luz en el centro de proyección y atenuación con la distancia, ocho años antes de Prados y Faugeras. Localizado en la Fase 5 | OpenAlex, 10.1006/cviu.1997.0613, R; citado en Breuß et al. 2012, T |
+| A-10 | Se omite Okatani y Deguchi | *Shape from shading* para endoscopio con la luz en el centro de proyección y atenuación con la distancia, ocho años antes de Prados y Faugeras. Localizado en la Fase 5 | OpenAlex, 10.1006/cviu.1997.0613, R; descrito en Prados y Faugeras 2005 y en Breuß et al. 2012, T |
 
 A-07, A-08 y A-09 modifican el alcance del trabajo; no son erratas bibliográficas menores.
 
@@ -30,9 +30,9 @@ A-07, A-08 y A-09 modifican el alcance del trabajo; no son erratas bibliográfic
 | Contenido | Estado | Fuente |
 |---|---|---|
 | Modelo con la fuente en el centro de proyección y atenuación, para endoscopia | [CONOCIDO] | Okatani y Deguchi 1997, R |
-| EDP de *perspective shape-from-shading* con atenuación $1/r^2$ | [CONOCIDO] | Prados y Faugeras 2005, R |
+| EDP de *perspective shape-from-shading* con atenuación $1/r^2$ | [CONOCIDO] | Prados y Faugeras 2005, T |
 | Iluminación cercana en endoscopia con varias imágenes | [CONOCIDO] | Wu, Narasimhan y Jaramaz 2010, R |
-| Existencia y unicidad de la solución de viscosidad | [CONOCIDO] | Prados y Faugeras 2005, R; citado en Breuß et al. 2012, T |
+| La ecuación por sí sola tiene muchas soluciones de viscosidad; unicidad si se da la profundidad en el borde o si se impone una restricción de estado, que elige la **mayor** y coincide con la superficie real cuando la profundidad crece hacia el borde | [CONOCIDO] | Prados y Faugeras 2005, §4.2, T; Prados, Faugeras y Camilli 2004 (RR-5297), teoremas 1 y 2, T |
 | Ecuación en coordenadas esféricas; caso axisimétrico $r^2(r^2+r_\theta^2)=1/I^2$ | [CONOCIDO] | Breuß et al. 2012, ec. (3.6), T |
 | Familia **uniparamétrica** de superficies con la misma imagen y albedo constante conocido, $r=\sqrt{\cos 2(\theta-\theta_0)}$ | [CONOCIDO] | Breuß et al. 2012, §3.1, T |
 | La solución de viscosidad crece a lo largo de las características; las demás superficies no se recuperan con ella | [CONOCIDO] | Breuß et al. 2012, Prop. 3.1, T |
@@ -73,13 +73,14 @@ A-07, A-08 y A-09 modifican el alcance del trabajo; no son erratas bibliográfic
 
 | Contenido | Estado | Fuente |
 |---|---|---|
-| Las razones de irradiancia eliminan el albedo y dan EDP cuasilineales | [CONOCIDO] | Mecca et al. 2014, R; Quéau et al. 2018, T |
-| Con **dos** imágenes se requiere una condición de contorno | [CONOCIDO] | Quéau et al. 2018, §1, T, citando a Mecca et al. |
+| Las razones de irradiancia eliminan el albedo y dan EDP cuasilineales | [CONOCIDO] | Mecca et al. 2014, T; Quéau et al. 2018, T |
+| Con **dos** imágenes hay unicidad (también para soluciones Lipschitz) si se da la profundidad en el borde | [CONOCIDO] | Mecca et al. 2014, §4, T; Quéau et al. 2018, §1, T |
+| Con **tres** fuentes no alineadas en el plano óptico basta **una** profundidad semilla: las direcciones características de las razones nunca son paralelas. Implica a lo sumo un parámetro libre | [CONOCIDO] | Mecca et al. 2014, teorema 7.1 y §7.2, T |
 | Estéreo fotométrico cercano en laparoscopia con tres fuentes de color | [CONOCIDO] | Collins y Bartoli 2012, R |
 | Estéreo fotométrico en colonoscopia con fuentes alternadas en sincronía con el sensor | [CONOCIDO] | Parot et al. 2013, *J. Biomed. Opt.* 18(7), 076017, R |
 | Reconstrucción con LED en anillo e imágenes diferenciales | [CONOCIDO] | Liu, Narasimhan y Dubrawski 2018, R |
 | Configuraciones óptimas con fuentes **lejanas** | [CONOCIDO] | Drbohlav y Chantler 2005, R |
-| Ambigüedad residual exacta de las razones según $K$ y la coplanaridad de fuentes y cámara | No localizado | — |
+| Que ese parámetro existe a primer orden, con forma $C_0/(m\cdot u)^2$; que desaparece con fuentes no coplanares; forma explícita del caso alineado | No localizado | — |
 | Diseño E-óptimo del anillo cercano y unicidad de la configuración | No localizado | — |
 
 **Consecuencia.** La cancelación de albedo es [CONOCIDO]. La afirmación de que $K\ge2$ «rompe simultáneamente» todas las ambigüedades contradice la literatura para $K=2$ y debe someterse a falsación en la Fase 1.
@@ -99,12 +100,12 @@ A-07, A-08 y A-09 modifican el alcance del trabajo; no son erratas bibliográfic
 | 4A cancelación y ruptura de *gauge* | Cancelación [CONOCIDO]; **continúa** la clasificación de la ambigüedad residual |
 | 4B diseño óptimo | **Continúa** como resultado principal potencial |
 
-**Puerta Fase 0: superada con alcance corregido.** Frente a Breuß et al. (2012) la diferenciación exigible es la familia de dimensión infinita y su cuantificación. Frente a Mecca et al. (2014) es la clasificación de la ambigüedad residual y el diseño. Frente a Bartoli y Sengupta (2025) es la dependencia cuantitativa respecto a la energía con anclaje.
+**Puerta Fase 0: superada con alcance corregido.** Frente a Breuß et al. (2012) la diferenciación exigible es la familia de dimensión infinita y su cuantificación. Frente a Mecca et al. (2014) es la forma de la ambigüedad residual, su desaparición con fuentes no coplanares y el diseño; que en el caso coplanar no hay más de un parámetro libre ya se deduce de su teorema 7.1 (corregido en la Fase 5 tras leer el original). Frente a Bartoli y Sengupta (2025) es la dependencia cuantitativa respecto a la energía con anclaje.
 
 ## 4. Límites de esta auditoría
 
 - «No localizado» describe el resultado de las búsquedas realizadas (arXiv, OpenAlex y web), no una prueba de novedad.
-- No se ha obtenido el texto completo de Mecca et al. (2014), Bartoli y Sengupta (2025), Prados y Faugeras (2005), Liu et al. (2018), Collins y Bartoli (2012) ni Parot et al. (2013). El dictamen sobre ellos se apoya en resúmenes y en descripciones de terceros.
+- No se ha obtenido el texto completo de Okatani y Deguchi (1997), Bartoli y Sengupta (2025), Liu et al. (2018), Collins y Bartoli (2012) ni Parot et al. (2013). El dictamen sobre ellos se apoya en resúmenes y en descripciones de terceros.
 - La tesis de V. M. Batlle (Universidad de Zaragoza, `zaguan.unizar.es/record/170369`) puede contener análisis de escala adicionales y no se ha podido consultar.
 
 ## 5. Ampliación previa a la Fase 2: estéreo fotométrico cercano

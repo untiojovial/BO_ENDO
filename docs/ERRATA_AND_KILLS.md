@@ -21,6 +21,8 @@ Documento generado por `experiments/build_phase1_docs.py`. Registro de afirmacio
 | K-15 | La ambigüedad fotométrica hace inútil un solo LED colocalizado para medir pólipos | **Refutada en el caso calibrado** | Con radiometría conocida y albedo constante el error mediano de diámetro es de un 3 %. El daño grave exige albedo o ganancia desconocidos, incidencia rasante o cercanía al borde |
 | K-16 | El banco 1 mide el diámetro dentro de la ventana reconstruida en todas las escenas | **Defecto propio** | En 3 de 30 semillas un borde del pólipo cae fuera y se extrapola. Detectado tras congelar; se comunica sin excluir casos |
 | K-17 | La cota superior de la banda vale en cualquier punto de una pared escaneada | **Acotada** | Hipótesis propia, corregida antes de congelar. Los pliegues que ocluyen rompen la continuidad (corolario 3.9(c)) |
+| K-18 | Que tres LED coplanares dejan a lo sumo un parámetro libre es nuevo | **Reatribuida** | Se deduce de Mecca et al. (2014), teorema 7.1, leído en texto completo en la Fase 5. Se conserva que el parámetro existe, su forma y el caso no coplanar |
+| K-19 | La selección de la solución maximal es nueva o se debe a Breuß et al. | **Reatribuida** | Es la restricción de estado de Prados y Faugeras (2005). Su condición suficiente, profundidad creciente hacia el borde, falla en un tubo. Se conserva que la regularización elige la misma solución |
 
 ## K-02 en detalle
 

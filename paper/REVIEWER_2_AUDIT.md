@@ -5,15 +5,15 @@ Objeciones formuladas contra el propio manuscrito en su versión previa, con lo 
 ## Prioridad
 
 **1. «¿No habían demostrado ya Prados–Faugeras y Breuß et al. (2012) las ambigüedades?»**
-En parte, sí. Breuß et al. tienen la ecuación, una familia uniparamétrica con simetría circular, la cota $d^2\le Q$ y la observación de que los esquemas numéricos devuelven un miembro concreto. Dejan abierta la existencia de soluciones sin simetría. La unicidad de Prados y Faugeras es de la solución de viscosidad, no de la escena.
-*Corregido.* La tabla 1 separa qué es suyo y qué se añade. El lema 4.1 se atribuye como extensión de su familia, la cota $2v\le Q$ se cita con su número de ecuación y se dice que la parte (a) del teorema 4.5 es teoría de Perron estándar.
+En parte, sí. Breuß et al. tienen la ecuación, una familia uniparamétrica con simetría circular, la cota $d^2\le Q$ y la observación de que los esquemas numéricos devuelven un miembro concreto. Dejan abierta la existencia de soluciones sin simetría. Prados y Faugeras reconocen que la ecuación sola tiene muchas soluciones y obtienen unicidad con la profundidad del borde o con una restricción de estado, que elige la mayor. Prueban que esa es la superficie real si la profundidad crece hacia el borde, condición que un tubo visto por dentro incumple.
+*Corregido.* La tabla 1 separa qué es suyo y qué se añade. El lema 4.1 se atribuye como extensión de su familia, la cota $2v\le Q$ se cita con su número de ecuación y la elección de la solución mayor, parte (a) del teorema 4.5, se atribuye a Prados y Faugeras. Este último punto se corrigió después de leer su texto completo: antes se les atribuía menos de lo que hicieron.
 
 **2. «Una ecuación de primer orden tiene una solución por cada dato de Cauchy. La dimensión infinita es trivial.»**
 Es la objeción más seria y la versión previa no la contestaba. Localmente es cierto.
 *Corregido.* La sección 3 lo reconoce y delimita la aportación: superficies suaves en todo un anillo del campo de visión y cerradas alrededor del lumen, forma explícita y extremos calculables.
 
-**3. «Con dos LED hace falta un dato de contorno; ya lo dice la literatura.»**
-Cierto. *Corregido*: se atribuye a Mecca et al. y Quéau et al. Lo que se añade es la clasificación por rango de la constelación.
+**3. «Con dos LED hace falta un dato de contorno, y con tres basta un punto semilla. Ya está en Mecca et al.»**
+Cierto. Su teorema 7.1 implica que tres fuentes coplanares no alineadas dejan a lo sumo un parámetro libre, y la versión previa presentaba la clasificación entera como propia. *Corregido* tras leer el original, en la introducción, la tabla 1 y la sección 6. Se mantiene como aportación que el parámetro existe a primer orden, su forma, su desaparición con fuentes no coplanares y el diseño.
 
 **4. «Falta Okatani y Deguchi (1997).»** Cierto. *Corregido*: citado como origen del modelo en endoscopia (A-10 en `docs/PRIORITY_AUDIT.md`).
 
@@ -58,3 +58,7 @@ Cierto; la versión previa no lo decía. *Corregido*: párrafo «One image, seve
 ## Dictamen simulado
 
 **Revisión mayor.** La teoría es correcta hasta donde se ha podido comprobar y la atribución es ahora defendible. Un árbitro de IJCV, T-PAMI o T-RO pedirá con toda probabilidad un experimento con imágenes reales y fuente calibrada; para SIIMS o *Inverse Problems* el contenido actual es más adecuado.
+
+## Puerta de la fase 5
+
+**Cerrada, con dos límites que no se pueden corregir aquí.** Toda objeción corregible se ha llevado al texto, al código o a la teoría. Quedan abiertas la ausencia de imágenes reales (13) y el tamaño de la muestra (16), junto con la ingeniería del cabezal no estudiada (8). Hay fuentes de prioridad leídas solo por resumen; la lista está en `SUBMISSION_CHECKLIST.md`. Las dos que se leyeron enteras al final obligaron a rebajar una atribución cada una, así que conviene leer las demás antes de enviar.

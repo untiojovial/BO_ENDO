@@ -126,7 +126,7 @@ ambas estrictamente decrecientes en $v\in(0,Q/2]$. Como $v\le v_{\max}$, los int
 
 **Corolario 3.7 (sesgo).** `[DEM]` Entre todas las superficies que explican la imagen sin error, cualquier término de suavidad isótropo de primer orden selecciona la **más lejana**: el sesgo de profundidad es no negativo en todo punto. Para un cilindro, en el borde del campo $d_{\max}/d_{\rm cil}=(\sin\theta_{\max})^{-1/2}$. El término anisótropo de LightDepth, $|\partial_xd|e^{-|\partial_xI|}+|\partial_yd|e^{-|\partial_yI|}$, selecciona lo mismo **dentro de la clase axisimétrica**, porque allí $|\partial_xd|=|d'|\,|\partial_x\theta|$.
 
-La identificación de la solución maximal con la solución con restricciones de estado de Prados y Faugeras es `[CONOCIDO, nivel R]`.
+Elegir la solución mayor es `[CONOCIDO]`: es la restricción de estado de Prados y Faugeras (CVPR 2005, §4.2; informe RR-5297, teorema 2), leídos en su texto completo. Prueban que devuelve la superficie real si la profundidad **crece** hacia el borde de la imagen (condición (19) del informe). En un tubo visto por dentro la profundidad decrece hacia el borde, la condición falla y la superficie elegida no es la real. Lo propio es (b): la regularización elige esa misma solución.
 
 **Proposición 3.8 (peso evanescente y albedo libre).** `[DEM]` `[LEAN: (3.3)]` Sea $\mathcal K$ un conjunto compacto de candidatos, $D\ge0$ continua con $\{D=0\}\neq\emptyset$ y $J$ semicontinua inferior y finita en algún punto de $\{D=0\}$. Todo punto de acumulación, cuando $\lambda\to0^+$, de minimizadores de $D+\lambda J$ minimiza $J$ sobre $\{D=0\}$. Si el albedo es libre, toda profundidad $C^1$ es de pérdida nula, con
 $$\rho_d=\frac{\pi I}{Pg}\,d^2\sqrt{1+|\nabla\log d|^2},\tag{3.3}$$
@@ -208,6 +208,8 @@ Las razones de primer orden son derivadas direccionales de $S$: $\log(I_i/I_j)\a
 (c) $\dim W=1$ (en particular $K=2$): espacio de dimensión infinita. Si $\bar\Omega$ no contiene la dirección de $W$, incluye $C=\gamma(\psi)/|x_\perp|^2$ con $\gamma\in C^1$ arbitraria, siendo $x_\perp$ la proyección ortogonal a $W$ y $\psi$ su ángulo.
 
 *Demostración.* El criterio es (5.1) más la homogeneidad de $\nabla C$. (a) $\nabla C=0$ y Euler, $x\cdot\nabla C=-2C$, dan $C=0$; $u\cdot q=2s$. (b) $\nabla C=\kappa m$; Euler: $\kappa\,(m\cdot x)=-2C$. Entonces $\nabla\bigl[(m\cdot x)^2C\bigr]=(m\cdot x)\,m\,[2C+\kappa\,(m\cdot x)]=0$ y $(m\cdot x)^2C$ es constante en $\mathcal C_\Omega$, conexo. Si $m\cdot x$ se anula en algún punto, la constante es 0 y $C=0$ en el denso $\{m\cdot x\ne0\}$. (c) $\gamma(\psi)/|x_\perp|^2$ es $(-2)$-homogénea y constante a lo largo de $W$. ∎
+
+*Atribución.* Que en (b) no hay **más** de un parámetro libre se deduce de Mecca et al. (2014), teorema 7.1: con tres fuentes no alineadas en el plano óptico basta una profundidad semilla `[CONOCIDO]`. Que con dos fuentes hace falta dato de borde también es suyo. Lo propio es que el parámetro existe a primer orden, su forma, el caso (a) y la familia explícita de (c).
 
 **Proposición 5.3 (ganancias entre LED desconocidas).** `[DEM]` Sean $\beta_j$ log-ganancias relativas constantes y desconocidas. Con $\dim W\ge2$ y $s\in C^2$, son identificables a primer orden. Con $\dim W=1$ no lo son.
 

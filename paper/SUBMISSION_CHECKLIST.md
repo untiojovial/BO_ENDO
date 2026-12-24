@@ -11,10 +11,8 @@
 
 - [ ] **Autoría**, afiliaciones, ORCID, correo de contacto y contribuciones de cada autor. El PDF lleva un marcador en su lugar.
 - [ ] **Declaración de uso de IA** según la política de la revista. El código, las pruebas, los experimentos y el texto se elaboraron con un asistente de IA. Los autores responden del contenido y deben poder defender cada demostración.
-- [ ] **Leer los originales consultados solo a través de resumen o de terceros** (nivel R en `docs/PRIORITY_AUDIT.md`). Los que sostienen afirmaciones de prioridad son:
-  - [ ] Prados y Faugeras 2005: enunciado exacto de existencia y unicidad.
+- [ ] **Leer los originales consultados solo a través de resumen o de terceros** (nivel R en `docs/PRIORITY_AUDIT.md`). Prados y Faugeras 2005 y Mecca et al. 2014 ya se leyeron completos y obligaron a corregir dos atribuciones. Los que sostienen afirmaciones de prioridad son:
   - [ ] Okatani y Deguchi 1997: modelo de atenuación.
-  - [ ] Mecca et al. 2014: resultados de unicidad con dos y más fuentes.
   - [ ] Bartoli y Sengupta 2025: qué hipótesis hacen recuperable la pose.
   - [ ] Liu et al. 2018, Drbohlav y Chantler 2005, Parot et al. 2013, Collins y Bartoli 2012.
 - [ ] **Revisión experta** de las pruebas que no están en Lean: teoremas 3.4, 4.2(b, c), 4.5(a), 5.1, 6.4, 6.6 y 7.1.

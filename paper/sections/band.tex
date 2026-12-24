@@ -87,7 +87,7 @@ and both decrease strictly in \(v\in(0,Q/2]\). Since \(v\le v_{\max}\), the inte
 (c) \(v_\up\) is a subsolution and \cref{thm:band}(a) gives \(v_{\max}\le v_\up\).
 \end{proof}
 
-Part (a) is standard Perron theory, and \cite{breuss12} already observed that viscosity schemes return one particular member of the family. The content is (b): regularisation picks the same member, whatever its weight and form.
+Part (a) is standard Perron theory, and selecting the largest solution is the state constraint of \cite{prados05,prados04}, who prove that it returns the true surface when depth increases toward the image boundary. In a tube depth decreases toward the boundary, their condition fails, and the selected surface is not the true one. That viscosity schemes return one particular member of the family was observed in \cite{breuss12}. The content is (b): regularisation picks the same member, whatever its weight and form.
 
 \begin{corollary}[Direction of the bias]\label{cor:bias}
 Among all surfaces that explain the image exactly, every isotropic first-order smoothness term selects the farthest: the depth bias is nonnegative at every point. For a cylinder the bias at the rim is the factor \((\sin\theta_{\max})^{-1/2}\), that is \(\nBiasFF\%\), \(\nBiasSixty\%\) and \(\nBiasSeventy\%\) for rims at \(45^\circ\), \(60^\circ\) and \(70^\circ\). If \(D\ge0\) is a continuous data term that vanishes exactly on a compact set \(\mathcal K_0\) of surfaces, minimisers of \(D+\lambda J\) accumulate, as \(\lambda\to0^+\), at minimisers of \(J\) on \(\mathcal K_0\): lowering the weight does not remove the bias.

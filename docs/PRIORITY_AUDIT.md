@@ -19,6 +19,7 @@ La especificación contiene atribuciones que no resisten el contraste con las fu
 | A-07 | LightDepth predice albedo sin restricciones | Fija el canal *Value* del albedo (`V = 100`) y predice solo tono y saturación. La ambigüedad albedo–profundidad **no actúa libremente** en ese método | arXiv:2308.10525, §3.2, T |
 | A-08 | Se omite EndoMetric | Iranzo, Batlle, Tardós y Montiel estiman escala métrica con la línea de base cámara–luz. Es el **antecedente directo del Pilar 2** | arXiv:2410.15065 (MICCAI 2025), T |
 | A-09 | Se omite Wang y Miller | Demuestran la ventana de identificabilidad de 3DGS según el grado de armónicos esféricos. Es el **antecedente directo del Teorema 3C** | arXiv:2608.30054, T |
+| A-10 | Se omite Okatani y Deguchi | *Shape from shading* para endoscopio con la luz en el centro de proyección y atenuación con la distancia, ocho años antes de Prados y Faugeras. Localizado en la Fase 5 | OpenAlex, 10.1006/cviu.1997.0613, R; citado en Breuß et al. 2012, T |
 
 A-07, A-08 y A-09 modifican el alcance del trabajo; no son erratas bibliográficas menores.
 
@@ -28,7 +29,9 @@ A-07, A-08 y A-09 modifican el alcance del trabajo; no son erratas bibliográfic
 
 | Contenido | Estado | Fuente |
 |---|---|---|
+| Modelo con la fuente en el centro de proyección y atenuación, para endoscopia | [CONOCIDO] | Okatani y Deguchi 1997, R |
 | EDP de *perspective shape-from-shading* con atenuación $1/r^2$ | [CONOCIDO] | Prados y Faugeras 2005, R |
+| Iluminación cercana en endoscopia con varias imágenes | [CONOCIDO] | Wu, Narasimhan y Jaramaz 2010, R |
 | Existencia y unicidad de la solución de viscosidad | [CONOCIDO] | Prados y Faugeras 2005, R; citado en Breuß et al. 2012, T |
 | Ecuación en coordenadas esféricas; caso axisimétrico $r^2(r^2+r_\theta^2)=1/I^2$ | [CONOCIDO] | Breuß et al. 2012, ec. (3.6), T |
 | Familia **uniparamétrica** de superficies con la misma imagen y albedo constante conocido, $r=\sqrt{\cos 2(\theta-\theta_0)}$ | [CONOCIDO] | Breuß et al. 2012, §3.1, T |
@@ -58,6 +61,7 @@ A-07, A-08 y A-09 modifican el alcance del trabajo; no son erratas bibliográfic
 |---|---|---|
 | El movimiento de cámara es indistinguible de un movimiento rígido del entorno (*floating map ambiguity*) | [CONOCIDO] | Gómez-Rodríguez et al. 2022, arXiv:2204.08309, T |
 | La pose no es recuperable bajo isometría, ni en SfT ni en NRSfM; *prior* ASAP para fijarla | [CONOCIDO] | Bartoli y Sengupta 2025, R |
+| Ajuste de haces y SLAM no rígido con luz cercana o *Gaussian splatting* en endoscopia; no analizan identificabilidad | [CONOCIDO] | Beltran et al. 2025 (NFL-BA), R; Shan et al. 2026 (NRGS-SLAM), R |
 | Ambigüedad forma–radiancia con radiancia no restringida | [CONOCIDO] | Zhang et al. 2020 (NeRF++), T |
 | Ventana de identificabilidad de 3DGS; pérdida nula con grado alto | [CONOCIDO] | Wang y Miller 2026, T |
 | Ley cuantitativa residuo–desalineamiento para desplazamientos **pequeños** con grado $L$ fijo | No localizado; complementa a Wang y Miller | — |

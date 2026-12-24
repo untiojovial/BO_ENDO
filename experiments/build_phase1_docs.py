@@ -150,6 +150,10 @@ Documento generado por `experiments/build_phase1_docs.py`. Registro de afirmacio
 | K-11 | Linealizar el sesgo de regularización alrededor del cilindro | **Descartada** | Hipótesis propia. Sobrestimaba el sesgo en un factor cercano a cinco; el límite correcto es la solución maximal |
 | K-12 | Tres vistas o menos anulan siempre la información si las normales son libres | **Acotada** | Hipótesis propia. Solo para centros de cámara no alineados; con trayectoria rectilínea la información es positiva |
 | K-13 | El residuo de los armónicos escala como $\\alpha^{{2L+1}}$ | **Acotada** | Hipótesis propia, detectada en la Fase 2. Solo para vistas en un círculo máximo; con apertura bidimensional el exponente es $L+1$, por los modos azimutales de orden superior a $L$ |
+| K-14 | Un fotograma con el anillo modulado informa más que ocho vistas del anillo fusionado, siempre (H2.3) | **Refutada** | Hipótesis propia, congelada en el protocolo. Falla en 1 de 5 vídeos: una sola vista cercana domina la información del anillo fusionado. Véase `CAMPAIGN_RESULTS.md` |
+| K-15 | La ambigüedad fotométrica hace inútil un solo LED colocalizado para medir pólipos | **Refutada en el caso calibrado** | Con radiometría conocida y albedo constante el error mediano de diámetro es de un 3 %. El daño grave exige albedo o ganancia desconocidos, incidencia rasante o cercanía al borde |
+| K-16 | El banco 1 mide el diámetro dentro de la ventana reconstruida en todas las escenas | **Defecto propio** | En 3 de 30 semillas un borde del pólipo cae fuera y se extrapola. Detectado tras congelar; se comunica sin excluir casos |
+| K-17 | La cota superior de la banda vale en cualquier punto de una pared escaneada | **Acotada** | Hipótesis propia, corregida antes de congelar. Los pliegues que ocluyen rompen la continuidad (corolario 3.9(c)) |
 
 ## K-02 en detalle
 

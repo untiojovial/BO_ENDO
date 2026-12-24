@@ -102,7 +102,7 @@ PSNR óptimo en dB (entrenamiento / vistas nuevas) con toda la geometría despla
 |---|---|---|---|---|---|
 {sh}
 
-**[DEM] [NUM]** El residuo escala con la apertura angular α como $\\alpha^{{p}}$, con p = {es(D['residual_exponent_in_aperture']['0'])}, {es(D['residual_exponent_in_aperture']['1'])} y {es(D['residual_exponent_in_aperture']['2'])} para L = 0, 1 y 2 (teórico: 1, 3 y 5).
+**[DEM] [NUM]** El residuo escala con la apertura angular α como $\\alpha^{{p}}$, con p = {es(D['residual_exponent_in_aperture']['0'])}, {es(D['residual_exponent_in_aperture']['1'])} y {es(D['residual_exponent_in_aperture']['2'])} para L = 0, 1 y 2 (teórico: 1, 3 y 5). Estos exponentes corresponden a direcciones de vista contenidas en un círculo máximo; con apertura bidimensional el exponente es L + 1 (véase K-13).
 
 ## Exp. 1E — Razones entre LED
 
@@ -149,6 +149,7 @@ Documento generado por `experiments/build_phase1_docs.py`. Registro de afirmacio
 | K-10 | Con grado L ≥ 1 la pérdida de renderizado permanece arbitrariamente cerca del óptimo mientras el error crece | **Acotada** | Depende de la apertura angular y de la frecuencia de la textura; compatible con la ventana de Wang y Miller (2026) |
 | K-11 | Linealizar el sesgo de regularización alrededor del cilindro | **Descartada** | Hipótesis propia. Sobrestimaba el sesgo en un factor cercano a cinco; el límite correcto es la solución maximal |
 | K-12 | Tres vistas o menos anulan siempre la información si las normales son libres | **Acotada** | Hipótesis propia. Solo para centros de cámara no alineados; con trayectoria rectilínea la información es positiva |
+| K-13 | El residuo de los armónicos escala como $\\alpha^{{2L+1}}$ | **Acotada** | Hipótesis propia, detectada en la Fase 2. Solo para vistas en un círculo máximo; con apertura bidimensional el exponente es $L+1$, por los modos azimutales de orden superior a $L$ |
 
 ## K-02 en detalle
 

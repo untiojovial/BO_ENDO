@@ -128,3 +128,31 @@ def angular_residual(delta_k, alpha, L, n=400):
     F = np.stack([np.cos(delta_k * np.tan(w)), np.sin(delta_k * np.tan(w))], 1) * sw
     E = F - Q @ (Q.T @ F)
     return float(np.sqrt(np.linalg.eigvalsh(E.T @ E)[-1]))
+
+
+def cap_residual(z_scale, alpha, L, n_theta=24, n_psi=64):
+    """Phase-averaged residual of cos(k.x) on the cap theta <= alpha, and its bound.
+
+    ``z_scale = |k| * Delta``.  Returns (sqrt<E_L^2>, square root of (7.1)).
+    """
+    from scipy.special import jv
+
+    x, w = np.polynomial.legendre.leggauss(n_theta)
+    th = alpha * (x + 1) / 2
+    w = w * np.sin(th); w /= w.sum()
+    ps = 2 * np.pi * np.arange(n_psi) / n_psi
+    T, P = np.meshgrid(th, ps, indexing="ij")
+    sw = np.sqrt(np.repeat(w[:, None] / n_psi, n_psi, 1).ravel())
+    dirs = np.stack([np.sin(T) * np.cos(P), np.sin(T) * np.sin(P), np.cos(T)], -1).reshape(-1, 3)
+    B = real_sh(dirs, L) * sw[:, None]
+    U, s, _ = np.linalg.svd(B, full_matrices=False)
+    U = U[:, s > 1e-12 * s[0]]
+    e = 0.0
+    for phase in (0.0, np.pi / 2):
+        r = np.cos(phase + z_scale * np.tan(T) * np.cos(P)).ravel() * sw
+        for _ in range(2):
+            r = r - U @ (U.T @ r)
+        e += r @ r / 2
+    z = z_scale * np.tan(th)
+    tail = sum(np.sum(w * jv(n, z) ** 2) for n in range(L + 1, L + 60))
+    return float(np.sqrt(e)), float(np.sqrt(tail))

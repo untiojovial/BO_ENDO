@@ -112,3 +112,34 @@ def depth_std(J, S, r2, sigma):
     U, sv, Vt = np.linalg.svd(J, full_matrices=False)
     G = (Vt.T * (r2 / (r2 * S))[:, None]) / sv
     return sigma * np.sqrt(np.sum(G**2, 1)), sv, Vt
+
+
+# ---------------------------------------------- closed forms (Section 5) -----
+def regular_ring(K, phase=0.0, z=None):
+    a = phase + 2 * np.pi * np.arange(K) / K
+    return np.c_[np.cos(a), np.sin(a), np.zeros(K) if z is None else z]
+
+
+def staggered_square(h, phase=0.0):
+    """Optimal non-coplanar design of Theorem 5.7."""
+    return regular_ring(4, phase, h * np.array([1.0, -1, 1, -1]))
+
+
+def remainder_bound(r, c):
+    """Bound (5.2) on the remainder of the log-ratio linearisation."""
+    return 1.5 * r**2 / (1 - r) + (r / c) ** 2 / (2 * (1 - r / c))
+
+
+def ring_depth_information(u, d, grad_logd, K, delta, phase=0.0):
+    """Leading-order information on log d of a coplanar ring (Theorem 5.5)."""
+    if K == 3:
+        return 0.0
+    w = lambda x: x[0] + 1j * x[1]
+    Xi = 1.5 * w(u) * w(u + grad_logd)
+    a2 = np.real(np.conj(Xi) * np.exp(2j * phase)) ** 2 if K == 4 else abs(Xi) ** 2 / 2
+    return float((delta / d) ** 4 * a2)
+
+
+def staggered_depth_std(theta, d, delta, h, sigma):
+    """Theorem 5.7: std of log d for the staggered square."""
+    return sigma * d / (2 * delta) * np.sqrt(2 * np.sin(theta) ** 2 + np.cos(theta) ** 2 / h**2)

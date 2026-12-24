@@ -102,3 +102,23 @@ A-07, A-08 y A-09 modifican el alcance del trabajo; no son erratas bibliográfic
 - «No localizado» describe el resultado de las búsquedas realizadas (arXiv, OpenAlex y web), no una prueba de novedad.
 - No se ha obtenido el texto completo de Mecca et al. (2014), Bartoli y Sengupta (2025), Prados y Faugeras (2005), Liu et al. (2018), Collins y Bartoli (2012) ni Parot et al. (2013). El dictamen sobre ellos se apoya en resúmenes y en descripciones de terceros.
 - La tesis de V. M. Batlle (Universidad de Zaragoza, `zaguan.unizar.es/record/170369`) puede contener análisis de escala adicionales y no se ha podido consultar.
+
+## 5. Ampliación previa a la Fase 2: estéreo fotométrico cercano
+
+Búsqueda dirigida sobre T3 y T4, realizada tras fijar el alcance de la Fase 1.
+
+| Fuente | Contenido | Relación con este trabajo | Nivel |
+|---|---|---|---|
+| Makabe, Guo, Santo, Okura y Matsushita, *Near-light Photometric Stereo with Symmetric Lights*, ICCP 2023, y arXiv:2603.16404 (2026) | Método lineal con pares simétricos de fuentes. Condición 1: con **offset global sin calibrar**, un anillo de radio único no determina la profundidad píxel a píxel; hacen falta al menos dos radios | **Antecedente más próximo de T4.** Trata fuentes sin calibrar, resuelve por píxel y no usa integrabilidad. No clasifica la ambigüedad de superficies integrables con fuentes calibradas, no estudia el desplazamiento axial ni el diseño óptimo | T |
+| Papadhimitri y Favaro, *Uncalibrated Near-Light Photometric Stereo*, BMVC 2014 | Sin calibración, reconstrucción salvo rotación y escala | Ambigüedad distinta: aquí las fuentes son conocidas | R |
+| Logothetis, Mecca y Cipolla, *Semi-Calibrated Near Field Photometric Stereo*, CVPR 2017 | Intensidades de las fuentes desconocidas, formulación variacional | Antecedente de 5.3 (ganancias entre LED). La identificabilidad según la dimensión de la constelación no se localiza | R |
+| Quéau, Wu y Cremers, *Semi-calibrated near-light photometric stereo*, SSVM 2017 | Mismo problema, con garantías de convergencia | Antecedente de 5.3 | R |
+| Sakaue y Sato 2011; Sasaki, Sakaue y Sato 2017 | Representación lineal con luz cercana y diferencias de intensidad | Antecedente de linealizar mediante **diferencias** entre fuentes próximas. Obliga a presentar 5.1 como lema | R |
+| Gardi, Walter y Garbe, arXiv:2204.05218 (2022) | Diseño experimental óptimo de luces en estéreo fotométrico | Antecedente del criterio de diseño, con fuentes direccionales | R |
+| Liu, Narasimhan y Dubrawski 2018 | Anillo de LED cercano e imágenes diferenciales | Antecedente del primer orden en $\delta$ para anillos | R |
+
+**Efecto sobre el alcance.**
+
+- El desarrollo de primer orden de la razón logarítmica (5.1) se presenta como lema, no como novedad.
+- La Condición 1 de Makabe et al. debe citarse junto al teorema 5.2 y la diferencia debe explicarse: offset desconocido y análisis por píxel frente a fuentes calibradas y superficie integrable. Con fuentes calibradas, **varios radios en el mismo plano no bastan**: la ambigüedad de primer orden depende de la coplanaridad, no del número de radios.
+- Sigue sin localizarse una fuente que enuncie la ley $\delta$ frente a $\delta^2$ para fuentes fundidas, la información de escala como energía de interacción, el ángulo ciego a 45° ni el óptimo escalonado.

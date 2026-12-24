@@ -154,3 +154,101 @@ def max_magnification(cos_incidence):
 def critical_incidence_deg(ratio):
     """Incidence angle needed before a magnification ``ratio`` is possible."""
     return float(np.degrees(np.arccos(1.0 / ratio**2)))
+
+
+# ------------------------------------------- closed-form band (Theorem 3.4) --
+def band_closed_form(theta, theta_max):
+    """Rigorous bounds (low, up) on (d/d_cyl)**2 for every ghost of a cylinder."""
+    t, m = np.asarray(theta, float), float(theta_max)
+    low = 1 - (np.tan(t / 2) / np.tan(m / 2)) ** 2
+    up = 1 + (np.tan(t) / np.tan(m)) ** 2 * (1 / np.sin(m) - 1)
+    return low, up
+
+
+# ---------------------------------------- maximal solution (Theorem 3.6) -----
+def maximal_solution(Q, theta, phi, tol=1e-11, max_iter=20000):
+    """Largest subsolution of |grad v|^2 + 4 v^2 = Q^2 with free boundaries.
+
+    Monotone first-order Godunov scheme, iterated downwards from Q/2.  ``Q`` has
+    shape (n_theta, n_phi) with uniform ``theta`` and periodic uniform ``phi``.
+    """
+    ht, hp = theta[1] - theta[0], (phi[1] - phi[0]) * np.sin(theta)[:, None]
+    a, b = 1 / ht**2, 1 / hp**2
+    v = Q / 2
+    for _ in range(max_iter):
+        P = np.pad(v, ((1, 1), (0, 0)), constant_values=np.inf)
+        mt = np.minimum(P[:-2], P[2:])
+        mp_ = np.minimum(np.roll(v, 1, 1), np.roll(v, -1, 1))
+        # solve a (x-mt)_+^2 + b (x-mp)_+^2 + 4 x^2 = Q^2, increasing in x
+        x = np.full_like(v, np.inf)
+        for ua, ub in ((a, 0 * b), (0 * a, b), (a, b)):
+            A2 = 4 + ua + ub
+            B1 = ua * mt + ub * mp_
+            C0 = ua * mt**2 + ub * mp_**2 - Q**2
+            disc = B1**2 - A2 * C0
+            r = np.where(disc >= 0, (B1 + np.sqrt(np.maximum(disc, 0))) / A2, np.inf)
+            f = lambda y: a * np.maximum(y - mt, 0) ** 2 + b * np.maximum(y - mp_, 0) ** 2 + 4 * y**2 - Q**2
+            good = np.isfinite(r) & (np.abs(f(np.where(np.isfinite(r), r, 0))) <= 1e-9 * Q**2)
+            x = np.where(good, np.minimum(x, r), x)
+        x = np.minimum(np.where(np.isfinite(x), x, Q / 2), Q / 2)
+        new = np.minimum(v, x)
+        if np.max((v - new) / Q) < tol:
+            return new
+        v = new
+    raise RuntimeError("no convergence")
+
+
+# ------------------------------------------- general co-located BRDF (2.5) --
+def characteristics_brdf(h, dh, f, df, theta_min, theta_max, R=1.0, n_phi=128, n_theta=60):
+    """Ghosts of a cylinder with reflectance ``I = A f(cos alpha) / d^2``, f' > 0.
+
+    Solves |grad v|^2 = Psi(theta, v)^2 from the rim datum v_cyl + h(phi).
+    Returns the residuals of the strip condition and of the image, the smallest
+    Jacobian and the largest relative depth difference to the cylinder.
+    """
+    phi0 = 2 * np.pi * np.arange(n_phi) / n_phi
+    n = n_phi
+
+    def incidence(t, v, c0):
+        y = 2 * v * f(np.sin(t)) * np.sin(t) ** 2 / R**2      # f(c) = 2 v I / A
+        c = c0.copy()
+        for _ in range(60):
+            step = (f(c) - y) / df(c)
+            c = np.clip(c - step, 1e-6, 1.5)
+            if np.max(np.abs(step)) < 1e-15:
+                break
+        return c, y
+
+    def P_all(t, v):
+        s, k = np.sin(t), np.cos(t)
+        c, y = incidence(t, v, np.full(n, s))
+        cv = y / v / df(c)
+        ct = 2 * v / R**2 * (df(s) * k * s**2 + f(s) * 2 * s * k) / df(c)
+        P = 4 * v**2 * (1 / c**2 - 1)
+        return P, 8 * v * (1 / c**2 - 1) - 8 * v**2 / c**3 * cv, -8 * v**2 / c**3 * ct
+
+    v0 = v_cyl(theta_max, R) + h(phi0)
+    q0 = dh(phi0)
+    p0 = -np.sqrt(P_all(theta_max, v0)[0] - q0**2 / np.sin(theta_max) ** 2)
+
+    def rhs(t, y):
+        v, p, q = y[n:2 * n], y[2 * n:3 * n], y[3 * n:]
+        s, k = np.sin(t), np.cos(t)
+        _, Pv, Pt = P_all(t, v)
+        return np.concatenate([q / (p * s**2), p + q**2 / (p * s**2),
+                               (2 * q**2 * k / s**3 + Pt + Pv * p) / (2 * p), Pv * q / (2 * p)])
+
+    te = np.linspace(theta_max, theta_min, n_theta)
+    Y = solve_ivp(rhs, (theta_max, theta_min), np.concatenate([phi0, v0, p0, q0]),
+                  method="DOP853", t_eval=te, rtol=1e-12, atol=1e-12).y.T
+    ph, v, p, q = (Y[:, i * n:(i + 1) * n] for i in range(4))
+    k = np.fft.fftfreq(n, 1 / n)
+    d0 = lambda z: np.real(np.fft.ifft(1j * k * np.fft.fft(z, axis=1), axis=1))
+    jac = 1 + d0(ph - phi0)
+    strip = d0(v) - q * jac
+    grad2 = p**2 + q**2 / np.sin(te)[:, None] ** 2
+    c = 2 * v / np.sqrt(4 * v**2 + grad2)
+    img = f(c) / (2 * v) * R**2 / np.sin(te)[:, None] ** 2 / f(np.sin(te))[:, None] - 1
+    return dict(strip=float(np.abs(strip).max()), image=float(np.abs(img).max()),
+                min_jac=float(jac.min()),
+                depth_change=float(np.abs(np.sqrt(v / v_cyl(te, R)[:, None]) - 1).max()))

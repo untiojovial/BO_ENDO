@@ -1,0 +1,233 @@
+{
+ "band": {
+  "closed_form_min_slack": [
+   0.0,
+   -2.220446049e-16
+  ],
+  "min_slack_random": [
+   0.08823956264,
+   0.00234703343
+  ],
+  "random_ghosts": 40,
+  "violations": 0
+ },
+ "brdf_ghosts": [
+  {
+   "depth_change": 0.02147274187,
+   "exponent": 1,
+   "image": 8.060219159e-13,
+   "ks": 0.0,
+   "min_jac": 0.9540237632,
+   "strip": 2.547059785e-12
+  },
+  {
+   "depth_change": 0.02147274187,
+   "exponent": 20,
+   "image": 1.149191853e-12,
+   "ks": 0.4,
+   "min_jac": 0.9485877469,
+   "strip": 2.456999881e-12
+  },
+  {
+   "depth_change": 0.02147274187,
+   "exponent": 50,
+   "image": 9.305889392e-13,
+   "ks": 0.7,
+   "min_jac": 0.9535828354,
+   "strip": 1.817251211e-12
+  }
+ ],
+ "certificates": {
+  "trials": 400,
+  "violations": {
+   "cycle": 0,
+   "lower": 0,
+   "symmetry": 0,
+   "triangle": 0
+  }
+ },
+ "design": {
+  "best_random_lambda_min": 0.4344987501,
+  "best_random_ratio_to_bound": 1.055464543,
+  "samples": 60000,
+  "staggered_error_order": 0.9596940921,
+  "staggered_relative_error": [
+   0.01371402722,
+   0.007202003225,
+   0.003688765417,
+   0.001866523249
+  ]
+ },
+ "free_normals": {
+  "image_mismatch": 4.884981308e-15,
+  "max_normal_change_deg": 68.09421967
+ },
+ "maximal": [
+  {
+   "axisymmetric_error": 0.02586744307,
+   "n": 60,
+   "pair_max_excess": 0.4919970103,
+   "pair_min_excess": 7.915639387e-05
+  },
+  {
+   "axisymmetric_error": 0.0127554752,
+   "n": 120,
+   "pair_max_excess": 0.4919970103,
+   "pair_min_excess": 4.202958804e-05
+  },
+  {
+   "axisymmetric_error": 0.006334337717,
+   "n": 240,
+   "pair_max_excess": 0.4919970103,
+   "pair_min_excess": -9.19655336e-06
+  }
+ ],
+ "pixel_information": {
+  "cylinder": [
+   {
+    "normalised": 0.8437562797,
+    "predicted": 0.84375,
+    "theta": 15
+   },
+   {
+    "normalised": 0.2812535159,
+    "predicted": 0.28125,
+    "theta": 30
+   },
+   {
+    "normalised": 0.03392425877,
+    "predicted": 0.03392290081,
+    "theta": 40
+   },
+   {
+    "normalised": 1.098708761e-11,
+    "predicted": 4.218074389e-33,
+    "theta": 45
+   },
+   {
+    "normalised": 0.03392211128,
+    "predicted": 0.03392290081,
+    "theta": 50
+   },
+   {
+    "normalised": 0.2812535154,
+    "predicted": 0.28125,
+    "theta": 60
+   },
+   {
+    "normalised": 0.8437806351,
+    "predicted": 0.84375,
+    "theta": 75
+   }
+  ],
+  "max_deviation_relative_to_K6": {
+   "3": 3.079509017e-14,
+   "4": 2.484557026e-05,
+   "5": 0.003035048774,
+   "6": 3.288854191e-05,
+   "8": 2.984397794e-05
+  }
+ },
+ "pose": {
+  "attained": 1.0,
+  "axial_shell_over_beam": {
+   "320.0": 1.006864725,
+   "80.0": 1.020266008
+  },
+  "max_error_over_radius": 0.9391820264,
+  "trials": 200
+ },
+ "radius": {
+  "cases": [
+   {
+    "closed": 0.1129875302,
+    "eps": 0.02,
+    "eta": 0.0,
+    "lp": 0.1129875302
+   },
+   {
+    "closed": 0.9108878149,
+    "eps": 0.02,
+    "eta": 0.01,
+    "lp": 0.9108878149
+   },
+   {
+    "closed": 0.613455059,
+    "eps": 0.0,
+    "eta": 0.01,
+    "lp": 0.613455059
+   },
+   {
+    "closed": 3.215991673,
+    "eps": 0.01,
+    "eta": 0.05,
+    "lp": 3.215991673
+   },
+   {
+    "closed": 0.508443886,
+    "eps": 0.05,
+    "eta": 0.002,
+    "lp": 0.508443886
+   }
+  ],
+  "max_rel_error": 5.551115123e-16
+ },
+ "remainder": {
+  "max_ratio_to_bound": 0.9601220859,
+  "samples": 20000
+ },
+ "sensitivity_remainder_order": {
+  "pair": 3.999830378,
+  "ring3": 3.002839378,
+  "single": 2.021975824
+ },
+ "sh": {
+  "aperture": [
+   {
+    "L": 0,
+    "exponent": 0.9827903232,
+    "great_circle": 1.01669023,
+    "min_ratio_residual_to_bound": 1.000417535
+   },
+   {
+    "L": 1,
+    "exponent": 1.992696697,
+    "great_circle": 2.991119594,
+    "min_ratio_residual_to_bound": 1.000235406
+   },
+   {
+    "L": 2,
+    "exponent": 3.001942324,
+    "great_circle": 4.870613174,
+    "min_ratio_residual_to_bound": 1.000015922
+   },
+   {
+    "L": 3,
+    "exponent": 4.013301802,
+    "great_circle": 7.412649203,
+    "min_ratio_residual_to_bound": 1.00004134
+   }
+  ],
+  "wide_max_ratio": 1.304738519,
+  "wide_min_ratio": 1.001884514
+ },
+ "two_led_gain_ghost_residual": 1.685386053e-09,
+ "unknown_gain_nullity": {
+  "K2": {
+   "free_gains": 10,
+   "known_gains": 10
+  },
+  "K3": {
+   "free_gains": 1,
+   "known_gains": 1
+  },
+  "K4": {
+   "free_gains": 1,
+   "known_gains": 1
+  },
+  "staggered": {
+   "free_gains": 0,
+   "known_gains": 0
+  }
+ }
+}

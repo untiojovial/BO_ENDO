@@ -96,3 +96,15 @@ def bounded_error_radius(S, eps, eta=None, edges=None, lengths=None):
         cons += [d <= eta * lengths, -d <= eta * lengths]
     cp.Problem(cp.Maximize(D), cons).solve(solver=cp.HIGHS)
     return float(D.value / sc)
+
+
+def closed_form_radius(S, eps, eta, D):
+    """Theorem 4.6(c): one frame, free gain, eta-Lipschitz log-albedo.
+
+    ``S`` holds the N sensitivities and ``D`` the N x N distance matrix.
+    """
+    S = np.asarray(S, float)
+    i, j = np.triu_indices(S.size, 1)
+    gap = np.abs(S[i] - S[j])
+    with np.errstate(divide="ignore"):
+        return float(np.min((2 * eps + eta * D[i, j]) / gap))

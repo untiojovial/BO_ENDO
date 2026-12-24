@@ -84,7 +84,7 @@ PSNR óptimo en dB (entrenamiento / vistas nuevas) con toda la geometría despla
 | 2 | 61,9 / 38,3 | 62,8 / 38,1 | 58,4 / 38,3 | 46,7 / 36,5 | 40,1 / 32,7 |
 | 3 | 62,4 / 38,7 | 63,1 / 38,2 | 64,2 / 38,5 | 53,6 / 38,0 | 45,8 / 35,1 |
 
-**[DEM] [NUM]** El residuo escala con la apertura angular α como $\alpha^{p}$, con p = 1,00, 3,00 y 4,90 para L = 0, 1 y 2 (teórico: 1, 3 y 5).
+**[DEM] [NUM]** El residuo escala con la apertura angular α como $\alpha^{p}$, con p = 1,00, 3,00 y 4,90 para L = 0, 1 y 2 (teórico: 1, 3 y 5). Estos exponentes corresponden a direcciones de vista contenidas en un círculo máximo; con apertura bidimensional el exponente es L + 1 (véase K-13).
 
 ## Exp. 1E — Razones entre LED
 

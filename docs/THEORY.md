@@ -83,7 +83,7 @@ En esta sección $Q$ es **axisimétrica**, $Q\in C^1([\theta_{\min},\theta_{\max
 
 Escríbase $v_{\rm low}=v_0$ y $v_{\rm up}=v_{\pi/2}$.
 
-**Teorema 3.2 (banda exacta).** `[DEM]`
+**Teorema 3.2 (banda exacta).** `[DEM]` `[LEAN: (a)]`
 (a) Si $v\ge0$ es Lipschitz y $|\nabla v|^2+4v^2\le Q^2$ en casi todo punto del anillo, entonces $v\le v_{\rm up}$.
 (b) Si $v>0$ es solución $C^1$ y $\partial_\theta v\le0$ en $\theta=\theta_{\min}$, entonces $v\ge v_{\rm low}$.
 (c) Para cada $\theta<\theta_{\max}$, todo valor de $(v_{\rm low}(\theta),v_{\rm up}(\theta)]$ se alcanza por una superficie $C^1$ con la misma imagen y el mismo $A$.
@@ -105,13 +105,13 @@ $$\Delta'=\kappa\,\Delta,\qquad \kappa=\frac{4(v+v_{\rm cil})}{|v'|+|v_{\rm cil}
 *Superior.* $\Delta(\theta_{\max})=\frac{R^2}{2}(\sin^{-3}\theta_{\max}-\sin^{-2}\theta_{\max})\ge0$, luego $\Delta\ge0$ y $|v'|\le|v_{\rm cil}'|$. Entonces $\kappa\ge4v_{\rm cil}/|v_{\rm cil}'|=2\tan\theta$ y $\Delta(\theta)\le\Delta(\theta_{\max})\cos^2\theta_{\max}/\cos^2\theta$. Al dividir por $v_{\rm cil}(\theta)$ resulta la cota superior.
 *Inferior.* $\Delta(\theta_{\max})=-v_{\rm cil}(\theta_{\max})$. Con $v\ge0$ y $|v'|\le Q$: $\kappa\ge4v_{\rm cil}/(Q+|v_{\rm cil}'|)=2\sin\theta/(1+\cos\theta)=2\tan(\theta/2)$. Como $\int2\tan(t/2)\,dt=-4\log\cos(t/2)$, $|\Delta(\theta)|\le v_{\rm cil}(\theta_{\max})\bigl(\cos(\theta_{\max}/2)/\cos(\theta/2)\bigr)^4$. Dividiendo por $v_{\rm cil}(\theta)$ y usando $\sin^2t/\cos^4(t/2)=4\tan^2(t/2)$ se obtiene la cota inferior. ∎
 
-**Proposición 3.5 (aumento máximo puntual).** `[DEM]` Para cualquier imagen, sin simetría, si $d$ y $d'$ son compatibles con el mismo $A$ y $\alpha$ es la incidencia de $d$ en $u$, entonces $d'(u)/d(u)\le(\cos\alpha)^{-1/2}$. Para la BRDF de 2.5, $d'/d\le\sqrt{f(1)/f(\cos\alpha)}$.
+**Proposición 3.5 (aumento máximo puntual).** `[DEM]` `[LEAN]` Para cualquier imagen, sin simetría, si $d$ y $d'$ son compatibles con el mismo $A$ y $\alpha$ es la incidencia de $d$ en $u$, entonces $d'(u)/d(u)\le(\cos\alpha)^{-1/2}$. Para la BRDF de 2.5, $d'/d\le\sqrt{f(1)/f(\cos\alpha)}$.
 
 *Demostración.* $d'^2\le Q=d^2/\cos\alpha$ por el lema 1.3. En el caso general $d'^2=Af(c')/I\le Af(1)/I=d^2f(1)/f(\cos\alpha)$. ∎
 
 *Consecuencia clínica.* El diámetro de una lesión de extensión angular dada escala con su profundidad. Pasar de 4 a 10 mm a radiometría conocida exige $\cos\alpha\le(4/10)^2$. Si $A$ es desconocido, el lema 2.7 permite cualquier factor: son dos ambigüedades de naturaleza distinta.
 
-**Teorema 3.6 (solución maximal y selección por suavidad).** `[DEM]` Sea $Q\in C(\bar\Omega)$ arbitraria y $\mathcal Z$ el conjunto, supuesto no vacío, de superficies Lipschitz positivas que satisfacen (1.1) c.t.p.
+**Teorema 3.6 (solución maximal y selección por suavidad).** `[DEM]` `[LEAN: (b), versión discreta]` Sea $Q\in C(\bar\Omega)$ arbitraria y $\mathcal Z$ el conjunto, supuesto no vacío, de superficies Lipschitz positivas que satisfacen (1.1) c.t.p.
 (a) $v_{\max}(u):=\sup\{v(u)\}$ sobre las subsoluciones Lipschitz no negativas pertenece a $\mathcal Z$ y es solución de viscosidad en $\Omega$.
 (b) Para todo peso $\omega>0$ medible, acotado, que dependa solo de la imagen, y toda $\Phi$ estrictamente creciente y continua con $J(v_{\max})<\infty$, los funcionales
 $$J(d)=\int_\Omega\omega\,\Phi(|\nabla d|)\,du,\qquad \tilde J(d)=\int_\Omega\omega\,\Phi(|\nabla\log d|)\,du$$
@@ -128,7 +128,7 @@ ambas estrictamente decrecientes en $v\in(0,Q/2]$. Como $v\le v_{\max}$, los int
 
 La identificación de la solución maximal con la solución con restricciones de estado de Prados y Faugeras es `[CONOCIDO, nivel R]`.
 
-**Proposición 3.8 (peso evanescente y albedo libre).** `[DEM]` Sea $\mathcal K$ un conjunto compacto de candidatos, $D\ge0$ continua con $\{D=0\}\neq\emptyset$ y $J$ semicontinua inferior y finita en algún punto de $\{D=0\}$. Todo punto de acumulación, cuando $\lambda\to0^+$, de minimizadores de $D+\lambda J$ minimiza $J$ sobre $\{D=0\}$. Si el albedo es libre, toda profundidad $C^1$ es de pérdida nula, con
+**Proposición 3.8 (peso evanescente y albedo libre).** `[DEM]` `[LEAN: (3.3)]` Sea $\mathcal K$ un conjunto compacto de candidatos, $D\ge0$ continua con $\{D=0\}\neq\emptyset$ y $J$ semicontinua inferior y finita en algún punto de $\{D=0\}$. Todo punto de acumulación, cuando $\lambda\to0^+$, de minimizadores de $D+\lambda J$ minimiza $J$ sobre $\{D=0\}$. Si el albedo es libre, toda profundidad $C^1$ es de pérdida nula, con
 $$\rho_d=\frac{\pi I}{Pg}\,d^2\sqrt{1+|\nabla\log d|^2},\tag{3.3}$$
 y con $J=\lambda_dJ_d(d)+\lambda_\rho J_\rho(\rho_d)$ el límite depende solo del cociente $\lambda_\rho/\lambda_d$.
 
@@ -154,7 +154,7 @@ $$S=-\frac{\delta^2}{d^2}\Bigl(15\,u^\top Mu-3\operatorname{tr}M+\tfrac6c\,n^\to
 
 **Observación 4.3.** El enunciado vale para fuentes extensas con cualquier distribución. Una pareja simétrica, un anillo regular o un difusor centrado, encendidos a la vez, tienen $m_1=0$: pierden un orden en $\delta/d$. La geometría tubular no interviene; un LED descentrado conserva el orden 1 en vista axial.
 
-**Teorema 4.4 (información con nuisance).** `[DEM]` Observaciones $y_{ti}=\log I_{ti}+\sigma\xi_{ti}$, $\xi$ gaussiano estándar independiente, con todos los puntos visibles en todos los fotogramas, forma y poses conocidas salvo la escala común, log-ganancias $b_t$ libres y log-albedos $a_i$ libres. La información de Fisher de $\log\lambda$ es
+**Teorema 4.4 (información con nuisance).** `[DEM]` `[LEAN]` `[ARB]` Observaciones $y_{ti}=\log I_{ti}+\sigma\xi_{ti}$, $\xi$ gaussiano estándar independiente, con todos los puntos visibles en todos los fotogramas, forma y poses conocidas salvo la escala común, log-ganancias $b_t$ libres y log-albedos $a_i$ libres. La información de Fisher de $\log\lambda$ es
 $$\mathcal I=\sigma^{-2}\|\Pi S\|_F^2,\qquad(\Pi S)_{ti}=S_{ti}-\bar S_{t\cdot}-\bar S_{\cdot i}+\bar S_{\cdot\cdot}.\tag{4.3}$$
 En consecuencia: (a) $\mathcal I=0$ con un único fotograma, o con un solo punto, o si $\delta=0$; (b) $\mathcal I=\Theta(\delta^2)$ si $m_1\neq0$ y $\mathcal I=\Theta(\delta^4)$ si $m_1=0$, cuando $\Pi$ no anula el término principal de (4.2); la cota de Cramér–Rao de $\log\lambda$ es entonces de orden $\sigma d/\delta$ y $\sigma(d/\delta)^2$ respectivamente.
 
@@ -168,7 +168,7 @@ Desconocer la forma, las poses o las normales añade nuisance y solo puede reduc
 
 *Demostración.* $I_{ti}=A_t\,L_{ti}(\lambda)\cdot b_i$ con $b_i=\rho_in_i$ libre en $\mathbb R^3$. La matriz $L_i(\lambda)$, de filas $L_{ti}(\lambda)$, tiene rango $J$ para $\lambda$ próximo a 1 y admite inversa por la derecha $L_i(\lambda)^+$ continua en $\lambda$. El vector $b_i(\lambda):=b_i+L_i(\lambda)^+\bigl(L_i(1)-L_i(\lambda)\bigr)b_i$ cumple $L_i(\lambda)b_i(\lambda)=L_i(1)b_i$ y $b_i(1)=b_i$; por continuidad conserva los signos de iluminación. ∎ Con centros alineados y fuente casi colocalizada los $L_{ti}$ son coplanares con el punto y la hipótesis falla; ese caso conserva información.
 
-**Teorema 4.6 (error minimax con ruido acotado).** `[DEM]` Ruido $\|\eta\|_\infty\le\varepsilon$, sin distribución. Sea $f(t)$ el vector de log-intensidades en $t=\log\lambda$, $t$ en un intervalo compacto $\mathcal T$, y $\mathcal C$ el conjunto convexo simétrico de nuisance admisible en diferencia.
+**Teorema 4.6 (error minimax con ruido acotado).** `[DEM]` `[LEAN: (c)]` Ruido $\|\eta\|_\infty\le\varepsilon$, sin distribución. Sea $f(t)$ el vector de log-intensidades en $t=\log\lambda$, $t$ en un intervalo compacto $\mathcal T$, y $\mathcal C$ el conjunto convexo simétrico de nuisance admisible en diferencia.
 (a) El menor error de peor caso de cualquier estimador es $\tfrac12\sup\{|t-t'|:\ f(t)-f(t')\in\mathcal C+[-2\varepsilon,2\varepsilon]^N\}$.
 (b) Con nuisance lineal $\mathcal N$ y $t$ identificable en $\mathcal T$, ese error es $\varepsilon/\min_{\mathcal T}\operatorname{dist}_\infty(S,\mathcal N)\,(1+o(1))$ cuando $\varepsilon\to0$.
 (c) **Un fotograma, ganancia libre, log-albedo $\eta$-Lipschitz** respecto a una métrica $D_{ij}$ sobre los puntos, modelo linealizado: el error minimax es exactamente
@@ -195,7 +195,7 @@ El término cuadrático es $-\frac12(\nu\cdot x)^2+3s^2(u\cdot x)^2-\frac32s^2|x
 
 Las razones de primer orden son derivadas direccionales de $S$: $\log(I_i/I_j)\approx-\delta(\ell_i-\ell_j)\cdot\nabla S$. **El problema es lineal en $S$ y el albedo desaparece** (`[CONOCIDO]` en su versión no lineal: Mecca et al. 2014, Quéau et al. 2018).
 
-**Teorema 5.2 (clasificación de la ambigüedad).** `[DEM]` `[LEAN]` Sea $W=\operatorname{span}\{\ell_i-\ell_j\}$. Dos profundidades inversas $s$, $s+C$ de clase $C^1$ dan las mismas razones de primer orden si y solo si la extensión $(-2)$-homogénea de $C$ tiene gradiente ortogonal a $W$ en $\mathcal C_\Omega$. Entonces:
+**Teorema 5.2 (clasificación de la ambigüedad).** `[DEM]` `[LEAN: (a) y (b)]` Sea $W=\operatorname{span}\{\ell_i-\ell_j\}$. Dos profundidades inversas $s$, $s+C$ de clase $C^1$ dan las mismas razones de primer orden si y solo si la extensión $(-2)$-homogénea de $C$ tiene gradiente ortogonal a $W$ en $\mathcal C_\Omega$. Entonces:
 (a) $\dim W=3$ (fuentes no coplanares, $K\ge4$): $C=0$; además $s=\frac12u\cdot q$ punto a punto.
 (b) $\dim W=2$ con normal unitaria $m$ (fuentes coplanares no alineadas, $K\ge3$): $C(x)=C_0/(m\cdot x)^2$, un parámetro; $C_0=0$ si $\Omega$ corta al plano $m\cdot x=0$. Si los LED están en un plano $z=$ cte., $\frac1d\mapsto\frac1d+\frac{C_0}{\cos^2\theta}$.
 (c) $\dim W=1$ (en particular $K=2$): espacio de dimensión infinita. Si $\bar\Omega$ no contiene la dirección de $W$, incluye $C=\gamma(\psi)/|x_\perp|^2$ con $\gamma\in C^1$ arbitraria, siendo $x_\perp$ la proyección ortogonal a $W$ y $\psi$ su ángulo.
@@ -210,19 +210,19 @@ Las razones de primer orden son derivadas direccionales de $S$: $\log(I_i/I_j)\a
 
 *Demostración.* La información perfilada no supera la norma al cuadrado de la derivada en ninguna dirección con $\dot C_0=1$. En la dirección $\dot s=1/(m\cdot u)^2$ el término lineal de (5.1) solo aporta una constante común a los $K$ LED, absorbida por el albedo, porque $\ell_j\cdot m$ no depende de $j$. $\mathrm{Rem}$ es analítico en $(e,s,\nabla s)$ y su desarrollo en $e$ empieza en grado 2; sus derivadas respecto a $(s,\nabla s)$ también, luego son $O(\delta^2)$. La segunda parte es (a) de 5.2, cuantificada en 5.7. ∎
 
-**Teorema 5.5 (información píxel a píxel y ángulo ciego).** `[DEM]` `[NUM]` LED en anillo regular de radio $\delta$ en el plano $z=0$, exposición total fija repartida por igual, albedo y plano tangente libres en cada píxel. Se identifican los vectores del plano con $\mathbb C$ y $(\cdot)_W$ es la proyección. Sea
+**Teorema 5.5 (información píxel a píxel y ángulo ciego).** `[DEM]` `[ARB]` `[NUM]` LED en anillo regular de radio $\delta$ en el plano $z=0$, exposición total fija repartida por igual, albedo y plano tangente libres en cada píxel. Se identifican los vectores del plano con $\mathbb C$ y $(\cdot)_W$ es la proyección. Sea
 $$\Xi=\tfrac32\,u_W\,(u+\nabla\log d)_W\in\mathbb C .\tag{5.3}$$
 A orden dominante, la información sobre $\log d$ es: $0$ exactamente si $K=3$; $\sigma^{-2}(\delta/d)^4\operatorname{Re}(\bar\Xi e^{2i\varphi_0})^2$ si $K=4$, con $\varphi_0$ la fase del anillo; $\frac12\sigma^{-2}(\delta/d)^4|\Xi|^2$ si $K\ge5$, sin dependencia de la fase. Para un cilindro, $|\Xi|=\frac32|\cos2\theta|$: **el píxel a $45^\circ$, donde $z=R$, no aporta información de profundidad**.
 
 *Demostración.* Para $\ell=e^{i\varphi}$ el logaritmo es $a_0+\operatorname{Re}(\bar q_We^{i\varphi})\delta+\operatorname{Re}(\bar ae^{2i\varphi})\delta^2+O(\delta^3)$; el armónico 0 se absorbe en el albedo. Con $(\bar x\cdot)$, $(x\cdot e^{i\varphi})^2=\frac12|x|^2+\frac12\operatorname{Re}(\bar x^2e^{2i\varphi})$, así que $a=-\frac14\nu_W^2+\frac32s^2u_W^2$. Las dos componentes libres del plano tangente se eliminan ajustando el armónico 1, es decir, manteniendo $q_W=3su_W+\nu_W$. Entonces $\frac{da}{ds}=\frac32u_W\nu_W+3su_W^2=\frac32u_W(\nu_W+2su_W)$ y, como $\nu=s(-u+\nabla\log d)$, $s\frac{da}{ds}=s^2\,\Xi$. En un anillo regular de $K\ge5$ los armónicos $0,\pm1,\pm2$ son ortogonales y la media de $\operatorname{Re}(\cdot)^2$ es $\frac12|\cdot|^2$. Con $K=4$, $e^{2i\varphi_j}=\pm e^{2i\varphi_0}$ y sobrevive la parte real indicada, ortogonal a los armónicos 0 y 1. Con $K=3$ hay tres datos para cuatro incógnitas; el jacobiano respecto a albedo y plano tangente tiene rango 3 para $\delta$ pequeño, así que la información es nula, no solo a orden dominante. En el cilindro $\nabla\log d=-\cot\theta\,e_\theta$, $u_W=\sin\theta$, $(e_\theta)_W=\cos\theta$ y $u_W(u+\nabla\log d)_W=\sin^2\theta-\cos^2\theta$. ∎
 
-**Teorema 5.6 (diseño coplanar).** `[DEM]` LED en el disco unidad de un plano, pesos de exposición $w_j>0$, $\sum w_j=1$. La información por píxel sobre $q_W$ es $\sigma^{-2}\delta^2M_c$, $M_c=\sum_jw_j(\ell_j-\bar\ell)(\ell_j-\bar\ell)^\top$. Entonces $\lambda_{\min}(M_c)\le\frac12$, $\det M_c\le\frac14$, $\operatorname{tr}M_c^{-1}\ge4$, y las tres igualdades equivalen a
+**Teorema 5.6 (diseño coplanar).** `[DEM]` `[LEAN: cota]` LED en el disco unidad de un plano, pesos de exposición $w_j>0$, $\sum w_j=1$. La información por píxel sobre $q_W$ es $\sigma^{-2}\delta^2M_c$, $M_c=\sum_jw_j(\ell_j-\bar\ell)(\ell_j-\bar\ell)^\top$. Entonces $\lambda_{\min}(M_c)\le\frac12$, $\det M_c\le\frac14$, $\operatorname{tr}M_c^{-1}\ge4$, y las tres igualdades equivalen a
 $$|\ell_j|=1,\qquad\sum_jw_j\ell_j=0,\qquad\sum_jw_je^{2i\varphi_j}=0.\tag{5.4}$$
 $K=2$ da $\lambda_{\min}=0$. $K=3$: única solución, triángulo equilátero con pesos iguales. Con pesos iguales: $K=4$ solo el cuadrado, $K=5$ solo el pentágono regular, $K=6$ cualquier par de triángulos equiláteros. El valor óptimo no depende de $K\ge3$.
 
 *Demostración.* $\operatorname{tr}M_c=\sum w_j|\ell_j|^2-|\bar\ell|^2\le1$; para $M_c\succeq0$ de orden 2, $\lambda_{\min}\le\frac12\operatorname{tr}$, $\det\le\frac14\operatorname{tr}^2$, $\operatorname{tr}M_c^{-1}\ge4/\operatorname{tr}M_c$, con igualdad si y solo si $M_c$ es múltiplo de la identidad. $M_c=\frac12I$ equivale a (5.4). $K=2$: rango 1. $K=3$, pesos cualesquiera: las filas $\sqrt{w_j}(1,\sqrt2\cos\varphi_j,\sqrt2\sin\varphi_j)$ forman una matriz cuadrada con columnas ortonormales por (5.4); es ortogonal y sus filas son unitarias, $3w_j=1$. Pesos iguales: con $z_j=e^{i\varphi_j}$, (5.4) dice que las sumas de potencias $p_1=p_2=0$, luego $e_1=e_2=0$. En la circunferencia $e_{K-k}=e_K\bar e_k$. $K=3$: $z^3=e_3$. $K=4$: $e_3=0$, $z^4=-e_4$. $K=5$: $e_4=e_3=0$, $z^5=e_5$. $K=6$: $e_5=e_4=0$ y queda $z^6-e_3z^3+e_6$, unión de dos triángulos equiláteros. ∎
 
-**Teorema 5.7 (diseño escalonado).** `[DEM]` Con LED no coplanares, píxel con albedo y plano tangente libres,
+**Teorema 5.7 (diseño escalonado).** `[DEM]` `[ARB]` Con LED no coplanares, píxel con albedo y plano tangente libres,
 $$\operatorname{std}(\log d)=\frac{\sigma d}{2\delta}\sqrt{u^\top M_c^{-1}u}\,(1+O(\delta/d)).\tag{5.5}$$
 Si $|(\ell_j)_W|\le1$ y $|\ell_{j,z}|\le h$, el promedio azimutal de $u^\top M_c^{-1}u$ a colatitud $\theta$ cumple
 $$\langle u^\top M_c^{-1}u\rangle_\varphi\ \ge\ 2\sin^2\theta+\frac{\cos^2\theta}{h^2},\tag{5.6}$$
@@ -266,7 +266,7 @@ Además $\mathsf d(x,y)-\varrho(r)\le\mathsf d_r(x,y)\le\mathsf d(x,y)$.
 
 Un punto de textura $T:\mathbb R^2\to\mathbb R$ sobre un plano, representado por una primitiva desplazada $\Delta$ en profundidad, se ve desde la dirección $u$, a colatitud $\theta$ y azimut $\psi$ respecto a la normal, con el color $f(u)=T(x+\Delta\tan\theta\,(\cos\psi,\sin\psi))$. $V_L$ son los armónicos esféricos de grado $\le L$; $\mathcal B_\alpha$ el casquete $\theta\le\alpha$ con norma $L^2$ normalizada. $\mathcal E_L(f)=\inf_{h\in V_L}\|f-h\|_{\mathcal B_\alpha}$.
 
-**Proposición 7.1.** `[DEM]` `[NUM]`
+**Proposición 7.1.** `[DEM]` `[ARB]` `[NUM]`
 (a) **Cota inferior exacta.** Para $T(x)=\cos(k\cdot x)$, promediando sobre la fase de la textura,
 $$\langle\mathcal E_L^2\rangle\ \ge\ \Bigl\langle\sum_{n>L}J_n(|k|\Delta\tan\theta)^2\Bigr\rangle_{\mathcal B_\alpha}.\tag{7.1}$$
 (b) **Apertura bidimensional.** Para $T\in C^\infty$, $\mathcal E_L=\alpha^{L+1}\Delta^{L+1}\,\mathfrak c_L+O(\alpha^{L+2})$, donde $\mathfrak c_L$ es la norma de la parte armónica de la forma $\frac1{(L+1)!}(\xi\cdot\nabla)^{L+1}T(x)$ en el disco unidad.

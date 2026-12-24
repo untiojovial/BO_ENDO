@@ -1,0 +1,88 @@
+{
+  "upstream": "https://github.com/untiojovial/NEW_BO_IDEA",
+  "commit": "d68151ee0b548f68d9496616f2685800a8a41101",
+  "commit_date": "2026-12-14T23:04:03+01:00",
+  "access": "read-only clone outside the repository (/tmp/new_bo_idea_ref)",
+  "licence_upstream": "GPL-3.0-or-later",
+  "files_copied_into_this_repository": [],
+  "working_tree_clean": true,
+  "files": [
+    {
+      "path": "formal/QuotientMetric.lean",
+      "sha256": "dfe06533c5bba15a69ae8eee84c0ae1ed704339df8228972b35db68a8fb100e4",
+      "git_blob": "122eada7fc274a7b1205f1ee99463ae7feff4a2e",
+      "bytes": 4909,
+      "role": "consulted: statements quotient_triangle_certificate, quotient_bound_sharp"
+    },
+    {
+      "path": "formal/CycleConsistency.lean",
+      "sha256": "6bfef70398651813a2f042e50bb4560c2c31a2aca08977319d7dc0a81eb1c4d4",
+      "git_blob": "bccca704674792fde40c0324f0bf7a35339f9865",
+      "bytes": 3390,
+      "role": "consulted: statements cycle_hysteresis_lower_bound, cycle_detects_smooth_drift"
+    },
+    {
+      "path": "docs/THEORY.md",
+      "sha256": "879d387b8408edaa2569cb44d817426c50b3c2671581090f8f85a4af440a87ea",
+      "git_blob": "7b69e0bb4c4b99e0c23337099d0296f89cb4ef92",
+      "bytes": 12126,
+      "role": "consulted: sections 2 and 4 (quotient certificates)"
+    },
+    {
+      "path": "formal/README.md",
+      "sha256": "99649116f96c150b06a042501537dd8ad1bc57a3637d7120adffa92ffd9390a9",
+      "git_blob": "9dbf097f7cea6f06f1dd273fc1e84529306c2308",
+      "bytes": 4037,
+      "role": "consulted: map of formal statements"
+    },
+    {
+      "path": "formal/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+      "git_blob": "7aca1d8a939cc24c413eddd793671cdce7070b74",
+      "bytes": 25,
+      "role": "consulted: toolchain version"
+    },
+    {
+      "path": "formal/lakefile.toml",
+      "sha256": "48a0bc61a31ae5158171a7206a699de75d3f6e18740b9b763fdbcff64a2fdcca",
+      "git_blob": "8654a6dde37e962eda08f8ad090bd250fcc78cec",
+      "bytes": 288,
+      "role": "consulted: build configuration"
+    },
+    {
+      "path": "bifrost/cycle_consistency.py",
+      "sha256": "354b06bca8c475c607928e16087219285f3645600925e077ec24b6b8db6eefe1",
+      "git_blob": "69c3c27cbe0f621344dea66381beeb06f3e81b45",
+      "bytes": 6326,
+      "role": "consulted: definition of the forward-backward observable"
+    },
+    {
+      "path": "README.md",
+      "sha256": "5f2e733a23e90e728cd7acb9aafc1ab0db68486a6f89356c10bb45f85386ef9e",
+      "git_blob": "cadc7458a81d77e7e88ccdff731d5fce07bc55ac",
+      "bytes": 12128,
+      "role": "consulted: scope of the reference project"
+    },
+    {
+      "path": "paper/main.tex",
+      "sha256": "410b6fb6584bd48a135dcb0833c5bbe128915ac52123b879f4f1f33fc665ec9c",
+      "git_blob": "7f11b3d8b2c15a5fd40cbd4c1934a131c6c2499e",
+      "bytes": 40146,
+      "role": "consulted: sentence leaving the deformable extension open"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "git_blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "bytes": 35149,
+      "role": "consulted: licence of the reference project"
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "5ac79964fb75e90197dc414701984413b1d6dae61ed19413ed710b96164716ad",
+      "git_blob": "3fd3ead53af0a04c96180485544f8aa130ccf12f",
+      "bytes": 1310,
+      "role": "consulted: provenance statement"
+    }
+  ]
+}

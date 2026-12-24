@@ -1,0 +1,155 @@
+{
+ "dataset": "C3VD-DEFCOL",
+ "publisher": "E. Luk, M. V. Golhar et al., Johns Hopkins University and Universidad de Zaragoza",
+ "licence": "CC BY 4.0",
+ "repository": "https://huggingface.co/datasets/ethan-luk/C3VD-DEFCOL",
+ "revision": "aa1285f360e3a256df4e4ddacfcff4555eb0ecf4",
+ "paper": "arXiv:2606.07891",
+ "note": "archive_sha256 is the value published by the repository (LFS object id) and was recomputed after download; files lists the extracted members used here",
+ "clips": {
+  "c1_transverse2_p2_v1_rigid_w0000_reff_003": {
+   "archive_sha256": "34122fd9ef4ae751c70aa093d2c8be736ff1d6f9c01abd9084cb72722974fd41",
+   "files": {
+    "pose.txt": "5965ee10b2c98709748396c26728ebdb1454c4ef40b4e0d0d4d4c76972b01a12",
+    "aligned_model.obj": "a72ba6b0f1fbeaaaf8a2af1021930dab5c668501ef78ccd8417c39b6e607cf68",
+    "world_vertex_positions.bin": "87c02bd3f28f668068b7a19b35ed47dcf0e88348c8c299172e761cfb07468c71"
+   }
+  },
+  "c1_transverse2_p2_v1_low_w0000_reff_017": {
+   "archive_sha256": "0b30bb78fc1ca7ea491efe8fbd984b550800293bfaa4949008b9add663128630",
+   "files": {
+    "pose.txt": "5965ee10b2c98709748396c26728ebdb1454c4ef40b4e0d0d4d4c76972b01a12",
+    "aligned_model.obj": "76e3a158290e17cbd7bd532932e5dbc7e3f91707710857e4154dac47a06190ae",
+    "world_vertex_positions.bin": "96656cba59dee5520a759fe9117e89f25dadd55f05110a3e5402dba44dc6beb7"
+   }
+  },
+  "c1_transverse2_p2_v1_med_w0000_reff_017": {
+   "archive_sha256": "564270d21c9b368f4d8a12f52157f58de473c4d4cbd297ac80181ee5bc86e2fd",
+   "files": {
+    "pose.txt": "5965ee10b2c98709748396c26728ebdb1454c4ef40b4e0d0d4d4c76972b01a12",
+    "aligned_model.obj": "57884f99070f97cb02d8603f298e076dc121604eb3518fb388629ac8e3dac02b",
+    "world_vertex_positions.bin": "4566e170efac383e9f6a2082f0ae333fdeac9bafd3c8dce5620560f2530d5e85"
+   }
+  },
+  "c1_transverse2_p2_v1_high_w0000_reff_032": {
+   "archive_sha256": "96b56f42d71236826a62d59641f1459a5d163f397486baeb54a1da7e480941ac",
+   "files": {
+    "pose.txt": "5965ee10b2c98709748396c26728ebdb1454c4ef40b4e0d0d4d4c76972b01a12",
+    "aligned_model.obj": "fd3fadf7712fdf6e809c42109c2d117a4d67f623af2bab85717b39547a7f31b1",
+    "world_vertex_positions.bin": "ff58b5509af4ba84e3cfcdf505db614f8957f328bfa64e1ff435249e1f368320"
+   }
+  },
+  "c1_transverse2_p2_v1_rigid_w0001_reff_017": {
+   "archive_sha256": "6b8346bbdd0d678f996b3e311781796f0e1d0e45b7d53f2cacc6696149da5be5",
+   "files": {
+    "pose.txt": "875db7cb0bf42232d80c08e6606cd901fca840d308477e9d3e721cf970476085",
+    "aligned_model.obj": "a72ba6b0f1fbeaaaf8a2af1021930dab5c668501ef78ccd8417c39b6e607cf68",
+    "world_vertex_positions.bin": "87c02bd3f28f668068b7a19b35ed47dcf0e88348c8c299172e761cfb07468c71"
+   }
+  },
+  "c1_transverse2_p2_v1_low_w0001_reff_017": {
+   "archive_sha256": "0728916cc6a1cf617aa34615343eb84c7e7da340248ed5cddff009ff659c2b08",
+   "files": {
+    "pose.txt": "875db7cb0bf42232d80c08e6606cd901fca840d308477e9d3e721cf970476085",
+    "aligned_model.obj": "76e3a158290e17cbd7bd532932e5dbc7e3f91707710857e4154dac47a06190ae",
+    "world_vertex_positions.bin": "c55217769bc163718b00b4f53b35daf15bffbec762c0a085704f03e72a85a40e"
+   }
+  },
+  "c1_transverse2_p2_v1_med_w0001_reff_017": {
+   "archive_sha256": "368d30a42eb8150efeab58ca8d799cea7b994e3e908e35251daf5a1146323c1b",
+   "files": {
+    "pose.txt": "875db7cb0bf42232d80c08e6606cd901fca840d308477e9d3e721cf970476085",
+    "aligned_model.obj": "57884f99070f97cb02d8603f298e076dc121604eb3518fb388629ac8e3dac02b",
+    "world_vertex_positions.bin": "ff054bae14b9ef5f90dcd21219e5b7dc02dbb71b7f6dc24a5e91aa45e1108f6f"
+   }
+  },
+  "c1_transverse2_p2_v1_high_w0001_reff_031": {
+   "archive_sha256": "385d05d29fb793f7d9aae55e30deb8518c91c7c03f9a622a18d742d6f07d8713",
+   "files": {
+    "pose.txt": "875db7cb0bf42232d80c08e6606cd901fca840d308477e9d3e721cf970476085",
+    "aligned_model.obj": "fd3fadf7712fdf6e809c42109c2d117a4d67f623af2bab85717b39547a7f31b1",
+    "world_vertex_positions.bin": "51bb31cf84699fe9a8dbd97f78ffc186def4def1ff1d9ce8e0aa523799b2f48f"
+   }
+  },
+  "c1_sigmoid2_p3_v2_rigid_w0000_reff_019": {
+   "archive_sha256": "73950f6c50f00d1ab9834496ea9a6445c30bb678185187e4520f579795c156b7",
+   "files": {
+    "pose.txt": "0ca737ded7c01225319638ebc8a27fe60cd337bc51606971dfb652105b0f0100",
+    "aligned_model.obj": "2db5367e7e1ece460819c1e088a2f213b155b996b00861675977ef96bebe7681",
+    "world_vertex_positions.bin": "364b87456ddfa8be9b9ec8a2d591383fcf1a31a6521d2a5f7d7506755c9306b9"
+   }
+  },
+  "c2_sigmoid_p2_v3_rigid_w0001_reff_038": {
+   "archive_sha256": "d381192b0269ffca1389d18c29e1f3c19069b02b2018ac92140af1abbae35c97",
+   "files": {
+    "pose.txt": "ed11b5c1bf896a4ff85079a900b0206740379a8dab5b0c111668cba618701b72",
+    "aligned_model.obj": "fd013b7a2016ff8bc306dfe7f91f9986cecd8bf2aa0a6033bfe61ddc0a037496",
+    "world_vertex_positions.bin": "971d634c618b0afd98449e90c025b751ee92c8905c9703b7e60a4c90a0a8885b"
+   }
+  },
+  "c2_transverse2_p4_v1_rigid_w0000_reff_027": {
+   "archive_sha256": "42e2363fcfe0cbb193743dca415260d24a4e0d0810f81d71bf78f9f82ca756d5",
+   "files": {
+    "pose.txt": "d20f631aecf166902d05fefeae91ea225d0a535730d77cd9448fe3d47d8dca4d",
+    "aligned_model.obj": "f0b6004038aefda1edd48d5f2cb91402617eace77235839fe0ca7ed02fae4a49",
+    "world_vertex_positions.bin": "65323e97720e43ccf2c9293d8b70748b9714a46a610aee5715adadb3a1db3b78"
+   }
+  },
+  "c1_descending_p3_v3_rigid_w0000_reff_043": {
+   "archive_sha256": "71c23f5e400154888be455e65209dfcfadbb0cdcede4f4aa1a4f2f731669e410",
+   "files": {
+    "pose.txt": "071a4d42ffae83ef06f70b4d74c795e95af212f6bfc3abf8ec8801eafacbb401",
+    "aligned_model.obj": "381748db0527efbcc1715c5aca126eb9e06418529f888df552349ed8f3cb9417",
+    "world_vertex_positions.bin": "5c1090479b2928e6e0d8df9a9af9952948a896aab9b6cb0ec631b4e95eb55eb0"
+   }
+  },
+  "c1_descending_p2_v2_shift_w0001_reff_017": {
+   "archive_sha256": "07ff686cb2ec0f47c2eee9518803530188c7a214710dc8890b82fc9401372f89",
+   "files": {
+    "pose.txt": "35b89927b4dffa19439691852c07b6ba71abc9dbd9470619ea08ae9f1d0abc6a",
+    "aligned_model.obj": "fcfb74dee96640d1502c4ffc43d690ac3062f07b8638d6dd47b14b1e4437ac6f",
+    "world_vertex_positions.bin": "ab8268416d31c8746466c5c754884aa65b617e2ea3a28806a1f7e8fe1ff4ce01"
+   }
+  },
+  "c1_descending_p2_v2_exp_tail_warp_w0001_reff_017": {
+   "archive_sha256": "178f3c6eeb9ae0003933cd57813ebadf7048b73e4295e867ce7285f9531e0bd3",
+   "files": {
+    "pose.txt": "35b89927b4dffa19439691852c07b6ba71abc9dbd9470619ea08ae9f1d0abc6a",
+    "aligned_model.obj": "fdd9a7216eb5e1fe4fda7f26824af85c06ad6d3453ee20b1e27da1153138667f",
+    "world_vertex_positions.bin": "5ff5ae7db6d403c05ff5cc66633a63ce516d162d1cf5d14770b4819017982b5b"
+   }
+  },
+  "c1_descending_p2_v2_exp_tail_warp_high_w0001_reff_017": {
+   "archive_sha256": "bf143d1deab674757b16b4ac1022a440d0d72ad8a5a6417c5f871e1288c4bb23",
+   "files": {
+    "pose.txt": "35b89927b4dffa19439691852c07b6ba71abc9dbd9470619ea08ae9f1d0abc6a",
+    "aligned_model.obj": "8c7dbb29fffb92b9956493d4f625c9955cd5a4e533a6194b01890381adaf2ea6",
+    "world_vertex_positions.bin": "1f2d6ae60ea1c49f6b6714c1eefcd4a2e708928ff082bc82be6350b0943915b8"
+   }
+  },
+  "c2_sigmoid_p2_v1_warp_w0000_reff_018": {
+   "archive_sha256": "7f6546e3effad19805dbe136f2c700fbdd9fe8bc41cbff5856fd204c6d322b51",
+   "files": {
+    "pose.txt": "00f5ca3a901daee43c4080a9bc30579b5c3b03fa4428ca8a48dabd34c8decb50",
+    "aligned_model.obj": "d5fa01eeef9f1fefb085af5f69adf1f745c024df943c4112458cab652dc55226",
+    "world_vertex_positions.bin": "1f63b09725a8c68e67c55ea0639182da16d53f3f67f1f06df4adaa5af8bc3691"
+   }
+  },
+  "c2_sigmoid_p2_v1_shift_w0000_reff_017": {
+   "archive_sha256": "62cd251b97c776e5498d93da6b0210cb20b7344f4dc9865daa29a9adf863f37d",
+   "files": {
+    "pose.txt": "00f5ca3a901daee43c4080a9bc30579b5c3b03fa4428ca8a48dabd34c8decb50",
+    "aligned_model.obj": "5acdcecfd2ecd9f22ef103378db45b8a35bb6b57e5cb864910a97794dddd8f47",
+    "world_vertex_positions.bin": "d524e5bf9921f1ccc23a9d16bbb67fad9240324447f1097d14dc87f0f1e9982c"
+   }
+  },
+  "c2_trans2_p1_v2_warp_w0002_reff_010": {
+   "archive_sha256": "2ada0d59825fbe1468b263e0a0d0c1e600ad20214370bce708430c5d62c99025",
+   "files": {
+    "pose.txt": "0a35cabaa57e84954a8217ff5ccf784314207551596acac5099f81ab16450561",
+    "aligned_model.obj": "f501a10cf0d77e972277d83ac656d3e75919b0858d268f9faa58e73d668dcb91",
+    "world_vertex_positions.bin": "c719f9c8df3b748326bbe818fbab4f52edaaf65b7342cc41bf20d79019ed2cbf"
+   }
+  }
+ }
+}

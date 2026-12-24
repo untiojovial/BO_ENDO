@@ -134,6 +134,13 @@ y con $J=\lambda_dJ_d(d)+\lambda_\rho J_\rho(\rho_d)$ el límite depende solo de
 
 *Demostración.* Sea $x_\lambda$ minimizador y $z$ con $D(z)=0$, $J(z)<\infty$. $D(x_\lambda)+\lambda J(x_\lambda)\le\lambda J(z)$; $J$ está acotada inferiormente en $\mathcal K$, luego $D(x_\lambda)\to0$ y $J(x_\lambda)\le J(z)$. Se pasa al límite. (3.3) es (1.1) despejada en $A$. Dividir $J$ por $\lambda_d$ no altera los minimizadores. ∎
 
+**Corolario 3.9 (banda deducida de una imagen cualquiera).** `[DEM]` `[NUM]` Sea $Q\in C(\bar\Omega)$ sin simetría.
+(a) Para cada $\varphi$ sea $V_\varphi$ la solución, desde el borde hacia dentro, de $\dot V=\sqrt{(Q(\cdot,\varphi)^2-4V^2)_+}$, $V=Q/2$ en $\theta_{\max}$, truncada a $V\le Q/2$. Si $v\ge0$ cumple $|\partial_\theta v|^2+4v^2\le Q^2$ en casi todo punto y a lo largo del meridiano, recorrido hacia dentro, es Lipschitz salvo saltos **decrecientes**, entonces $v\le V_\varphi$.
+(b) Sea $q(\theta)=\min_{\theta'\le\theta}\min_\varphi Q(\theta',\varphi)$ y $v_q$ la solución de $v_q'=-\sqrt{q^2-4v_q^2}$, $v_q(\theta_{\max})=0$. Si $v>0$ es solución $C^1$ con $\partial_\theta v\le0$ en $\theta_{\min}$, entonces $v\ge v_q$.
+(c) Donde hay un pliegue que oculta la pared, $v$ salta **hacia arriba** al avanzar hacia dentro y (a) deja de valer más allá del salto. Sigue valiendo $2v\le Q$.
+
+*Demostración.* (a) Donde $V_\varphi=Q/2$ la cota es $2v\le Q$. Donde $V_\varphi<Q/2$ se repite el argumento de 3.2(a), ya que $\sqrt{(Q^2-4y^2)_+}$ decrece en $y$; un salto decreciente de $v$ no puede hacer positiva la diferencia $v-V_\varphi$. (b) $q$ es continua, no decreciente hacia dentro y $q\le Q$; como en 3.1, $2v_q<q$ para $\theta<\theta_{\max}$ y $v_q\in C^1$. En un mínimo negativo interior de $v-v_q$ los gradientes coinciden y $Q^2=v_q'^2+4v^2<v_q'^2+4v_q^2=q^2\le Q^2$, contradicción; los bordes, como en 3.2(b). (c) Para el salto creciente basta tomar dos cilindros de radios distintos separados por un anillo que oculta el escalón. ∎
+
 ---
 
 ## 4. Teorema 3: escala métrica

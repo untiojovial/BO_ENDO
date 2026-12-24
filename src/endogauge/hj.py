@@ -252,3 +252,30 @@ def characteristics_brdf(h, dh, f, df, theta_min, theta_max, R=1.0, n_phi=128, n
     return dict(strip=float(np.abs(strip).max()), image=float(np.abs(img).max()),
                 min_jac=float(jac.min()),
                 depth_change=float(np.abs(np.sqrt(v / v_cyl(te, R)[:, None]) - 1).max()))
+
+
+# ---------------------------------- certified band for an arbitrary image -----
+def certified_band(Q, theta, substeps=20):
+    """Depth bounds computed from the image alone (Corollary 3.9).
+
+    ``Q`` has shape (n_theta, n_phi) with increasing ``theta``.  Upper bound:
+    comparison along each meridian.  Lower bound: axisymmetric subsolution for
+    the largest inward-nondecreasing minorant of min_phi Q, zero at the rim.
+    """
+    Qi = Q[::-1]                                             # rim first
+    h = np.diff(theta)[::-1]
+    low_q = np.minimum.accumulate(Qi.min(1)[::-1])[::-1]     # nondecreasing inwards
+
+    def march(q, v):
+        out = [v]
+        for i, hi in enumerate(h):
+            for k in range(substeps):
+                qa, qb = (q[i] + (q[i + 1] - q[i]) * (k + s) / substeps for s in (0, 1))
+                f = lambda z, y: np.sqrt(np.maximum(z**2 - 4 * y**2, 0))
+                k1 = f(qa, v); k2 = f(qb, v + hi / substeps * k1)
+                v = np.minimum(v + hi / substeps * (k1 + k2) / 2, qb / 2)
+            out.append(v)
+        return np.array(out)[::-1]
+
+    up = np.sqrt(2 * march(Qi, Qi[0] / 2))
+    return np.sqrt(2 * march(low_q[:, None], np.zeros(1)))[:, 0], up

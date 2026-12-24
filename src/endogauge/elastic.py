@@ -95,3 +95,65 @@ def pose_radius(K, budget, N=None):
     N = np.eye(len(K)) if N is None else np.atleast_2d(N)
     Li = np.linalg.inv(np.linalg.cholesky(K))
     return float(np.sqrt(2 * budget * np.linalg.eigvalsh(Li @ N @ Li.T)[-1]))
+
+
+# ---------------------------------------------- partially visible anchored tube
+class AnchoredTube:
+    """Tube 0 <= z <= a + ell, clamped at the far end, visible for z <= a.
+
+    Images fix the nodal shape of the visible part up to a rigid motion
+    (axial for m = 0; lateral and tilt for m = 1).  ``C`` extracts the
+    least-squares rigid motion of the visible part and ``Z`` spans the
+    displacements that leave every image unchanged (Theorem 6.1).
+    """
+
+    def __init__(self, R, a, ell, h, Y, nu, m, ne=60):
+        import scipy.linalg as sla
+
+        self.m, self.R, self.z = m, R, np.linspace(0, a + ell, ne + 1)
+        K = shell_stiffness(R, a + ell, h, Y, nu, m, ne)
+        n = 6 * ne                                           # far end clamped
+        keep = np.array([i for i in range(n) if m or i % 6 not in (2, 3)])
+        self.keep, self.H = keep, K[np.ix_(keep, keep)]
+        pos = {k: i for i, k in enumerate(keep)}
+        vis = np.flatnonzero(self.z <= a + 1e-9)
+        fields = (0, 4) if m == 0 else (0, 2, 4)
+        rows = [pos[6 * i + f] for i in vis for f in fields]
+        P = np.zeros((len(rows), len(keep))); P[np.arange(len(rows)), rows] = 1
+        rigid = np.array([[1, 0] for _ in vis], float).reshape(-1, 1) if m == 0 else \
+            np.array([[[0, -R], [-1, -self.z[i]], [1, self.z[i]]] for i in vis], float).reshape(-1, 2)
+        self.C = np.linalg.pinv(rigid) @ P
+        self.B = P - rigid @ self.C
+        self.Z = sla.null_space(self.B, rcond=1e-10)
+        ZHZ = self.Z.T @ self.H @ self.Z
+        self.P = self.C @ self.Z @ np.linalg.solve(ZHZ, self.Z.T @ self.C.T)
+        self.G = self.Z @ np.linalg.solve(ZHZ, self.Z.T @ self.H)      # component left undetermined
+        self.S = np.linalg.cholesky(self.H)
+
+    def radius(self, budget):
+        """Minimax error of the first rigid coordinate (translation)."""
+        return float(np.sqrt(2 * budget * self.P[0, 0]))
+
+    def energy(self, x):
+        return float(x @ self.H @ x / 2)
+
+    def minimum_energy_pose(self, x):
+        """Estimate from the images of x only: x - Gx has the same images."""
+        return (self.C @ (x - self.G @ x))[0]
+
+    def pose(self, x):
+        return (self.C @ x)[0]
+
+    def worst(self, budget):
+        x = self.Z @ np.linalg.solve(self.Z.T @ self.H @ self.Z, self.Z.T @ self.C[0])
+        return x * np.sqrt(budget / self.energy(x))
+
+    def ring_load(self, z0, width):
+        """Response to a radial (m = 0) or lateral (m = 1) Gaussian band load."""
+        f = np.zeros(len(self.keep))
+        g = np.exp(-(self.z[:-1] - z0) ** 2 / (2 * width**2))
+        f[np.flatnonzero(self.keep % 6 == 4)] = -g
+        return np.linalg.solve(self.H, f)
+
+    def radial(self, x):
+        return x[np.flatnonzero(self.keep % 6 == 4)]

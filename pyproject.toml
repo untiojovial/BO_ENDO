@@ -14,7 +14,12 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=8", "pytest-xdist>=3"]
+dev = [
+    "embreex>=4.4.0.post1",
+    "pytest>=8",
+    "pytest-xdist>=3",
+    "trimesh>=5.2.6",
+]
 
 [build-system]
 requires = ["hatchling"]

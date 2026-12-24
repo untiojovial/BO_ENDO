@@ -156,3 +156,62 @@ def cap_residual(z_scale, alpha, L, n_theta=24, n_psi=64):
     z = z_scale * np.tan(th)
     tail = sum(np.sum(w * jv(n, z) ** 2) for n in range(L + 1, L + 60))
     return float(np.sqrt(e)), float(np.sqrt(tail))
+
+
+# ------------------------------------------------------------------ tubular scene
+def tube_albedo(phi, z, k, R):
+    """Periodic smooth texture in [0.25, 1]; ``k`` is the axial wavenumber."""
+    n = max(1, int(round(k * R)))
+    return 0.62 + 0.14 * np.sin(n * phi + 0.4) * np.cos(0.7 * k * z) + 0.12 * np.sin(k * z + 1.3 + np.cos(phi)) + 0.12 * np.cos((n // 2 + 1) * phi - 0.6 * k * z)
+
+
+def tube_image(c, rays, k, R, lit, zlim):
+    """Image of a textured tube from ``c`` looking along +z; NaN outside ``zlim``.
+
+    ``lit``: the source travels with the camera (cos(alpha)/d^2, per-frame
+    exposure, display gamma 1/2.2); otherwise the radiance is the albedo.
+    """
+    D = np.stack([rays[0], rays[1], np.ones(rays[0].size)], 1)
+    D /= np.linalg.norm(D, axis=1, keepdims=True)
+    A = D[:, 0] ** 2 + D[:, 1] ** 2; B = D[:, 0] * c[0] + D[:, 1] * c[1]
+    t = (-B + np.sqrt(B**2 + A * (R**2 - c[0] ** 2 - c[1] ** 2))) / A
+    X = c + t[:, None] * D
+    I = tube_albedo(np.arctan2(X[:, 1], X[:, 0]), X[:, 2], k, R)
+    ok = (X[:, 2] > zlim[0]) & (X[:, 2] < zlim[1])
+    if lit:
+        I = I * (X[:, 0] * D[:, 0] + X[:, 1] * D[:, 1]) / R / t**2
+        I = np.minimum(I / np.quantile(I[ok], 0.95), 1.0) ** (1 / 2.2)
+    return np.where(ok, I, np.nan)
+
+
+def tube_fit(cams, held, assumed, assumed_held, R, scale, L, k, lit, npix=32, fov=1.7, zlim=(12.0, 70.0), step=1.9, ridge=2e-2, mode="normalised", stretch=1.0):
+    """Best PSNR when the wall radius is ``scale * R``, the axis is stretched by
+    ``stretch`` and the cameras are ``assumed``.
+
+    Geometry, opacity and cameras are frozen, so the optimum over SH colours of
+    degree ``L`` is a linear least-squares problem.
+    """
+    rays = camera_rays(npix, fov)
+    nphi, nz = int(round(2 * np.pi * R / step)), int(round((zlim[1] - zlim[0] + 12) / step))
+    p, z = np.meshgrid(2 * np.pi * np.arange(nphi) / nphi, stretch * np.linspace(zlim[0] - 6, zlim[1] + 6, nz), indexing="ij")
+    Rs = R * scale
+    centres = np.stack([Rs * np.cos(p).ravel(), Rs * np.sin(p).ravel(), z.ravel()], 1)
+    sig = 0.62 * step * scale
+
+    def system(true, used):
+        A, y = [], []
+        for c, e in zip(true, used):
+            f = centres[:, 2] - e[2] > 4.0
+            I = tube_image(c, rays, k, R, lit, zlim); ok = np.isfinite(I)
+            W = splat_weights(e, rays, centres[f], sig, mode=mode).tocsr()
+            d = e - centres[f]; d /= np.linalg.norm(d, axis=1, keepdims=True)
+            Y = real_sh(d, L)
+            S = sps.csr_matrix((np.ones(f.sum()), (np.arange(f.sum()), np.flatnonzero(f))), shape=(f.sum(), len(centres)))
+            A.append(sps.hstack([W @ sps.diags(Y[:, q]) @ S for q in range(Y.shape[1])]).tocsr()[ok]); y.append(I[ok])
+        return sps.vstack(A).tocsr(), np.concatenate(y)
+
+    A, y = system(cams, assumed)
+    x0 = np.zeros(A.shape[1]); x0[:len(centres)] = y.mean() * np.sqrt(4 * np.pi)
+    x = x0 + lsmr(A, y - A @ x0, damp=ridge, atol=1e-6, btol=1e-6, maxiter=300)[0]
+    At, yt = system(held, assumed_held)
+    return psnr(A @ x - y), psnr(At @ x - yt)

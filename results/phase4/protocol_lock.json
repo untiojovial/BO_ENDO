@@ -1,0 +1,25 @@
+{
+ "files": {
+  "docs/PROTOCOL_EXPERIMENTS.md": "9e83e72976812f9c803326feebfabf7135037c305048814f180d02febff6eb61",
+  "experiments/analyse_phase4.py": "6713a25e04a59f1f7289eb4110dbb39586fd0398e2faee7f12d2e02cdbc109ba",
+  "experiments/bench1_ghost.py": "629ae6d4b0ea647dab10029c478030948488af430de3ee65aebad60f97299aa4",
+  "experiments/bench2_scale.py": "00892a766e502a3e42a2d3992cbac929dc525ef7e95032ea41e90f7741533e13",
+  "experiments/bench3_deformable.py": "88b824a5754d1142c9451dd4e6afb07d59bafe60195e65a80556cf6ce9dd1342",
+  "experiments/bench4_psnr.py": "5d75825b573d41e314e84f7ddb7692ac23c60f3eeea7b15d5bbe9f6cd956ed0a",
+  "experiments/common.py": "baaeef10c7782237ad5f716add1699241e5429936fc42f40c2c5adb854b20f7c",
+  "experiments/defcol.py": "2561627880cfb1549bbf43b4973af53a81e5d4146cc779e97cb7ef802136e78c",
+  "experiments/defcol_manifest.json": "08660beb1d87d5cc30ca2705ca75d6273da45ade4dccdc15679bddfaf45dcd2f",
+  "experiments/phase4_config.json": "e5d765dffd9594dca17f8ff627525e90d0c40787eba6b0b497cb18df32396f73",
+  "experiments/phase4_lock.py": "d0c25d14f87ae57b01e397f391683dac0e790566c4545e9d409aa7bd8fba4123",
+  "experiments/run_phase4.py": "39fb03ab61cfb1d5da53ce8c9833ccbbf5e657283b3d6f1dc0b4f71a5f253064",
+  "src/endogauge/elastic.py": "e460966c27783637a3db2a2e2b996ab4d97bad0e4b29df20732d326d1a595c83",
+  "src/endogauge/hj.py": "cd1d291e73a8fe40515b23d082de9a5a6d9c596ca81ea0436df593c26c7e0f8a",
+  "src/endogauge/quotient.py": "5dbfd453dd44f0e1ba86b219b500b885f085268f2a0fd33450ecc5bfe5125697",
+  "src/endogauge/radiometry.py": "46f76d574543b75cfd34cd548202f6c37b9cec5386a3c421f15817a60aa352b5",
+  "src/endogauge/ratio_gauge.py": "a9ae3434e3612821719dfe2c9eb4da7be2b02a9c04af5cd000a0fe7eed6d5faf",
+  "src/endogauge/reconstruct.py": "c244575e25534a56b8f625c9cad23560af306498758daa08da8a97ec634b7a1b",
+  "src/endogauge/scale_info.py": "b7f04b2b011c03ad23fdcdea32e157548b192afd068b0a5813cfe746536a48c0",
+  "src/endogauge/sh_nullspace.py": "299037b3492043f3a4a1d27fcadac664746d29743e6fd2179743e609a376db2c",
+  "uv.lock": "9b4124c987386316267d50444feb5a2a993fbe27da6dbfd7af0b190d1aa5fec1"
+ }
+}

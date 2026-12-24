@@ -1,0 +1,173 @@
+{
+ "K3_null_vector_max_deviation_from_inverse_cos2": 8.215650382e-15,
+ "first_order_gauge_dimension": {
+  "K2/m12": 12,
+  "K2/m8": 8,
+  "K3/m12": 1,
+  "K3/m8": 1,
+  "K4/m12": 1,
+  "K4/m8": 1,
+  "K4_staggered/m12": 0,
+  "K4_staggered/m8": 0,
+  "K6/m12": 1,
+  "K6/m8": 1
+ },
+ "in_plane_min_eigenvalue": [
+  {
+   "K": 2,
+   "best_random": 8.326672685e-17,
+   "regular_ring": 0.0
+  },
+  {
+   "K": 3,
+   "best_random": 0.3879082231,
+   "regular_ring": 0.5
+  },
+  {
+   "K": 4,
+   "best_random": 0.3200873868,
+   "regular_ring": 0.5
+  },
+  {
+   "K": 5,
+   "best_random": 0.3079464914,
+   "regular_ring": 0.5
+  },
+  {
+   "K": 6,
+   "best_random": 0.334207417,
+   "regular_ring": 0.5
+  }
+ ],
+ "pixel_depth_information": {
+  "3": {
+   "max": 1.267107829e-29,
+   "min": 0.0
+  },
+  "4": {
+   "max": 8.621361303e-06,
+   "min": 1.286506887e-15
+  },
+  "5": {
+   "max": 5.653810931e-06,
+   "min": 3.305509189e-06
+  },
+  "6": {
+   "max": 4.680688595e-06,
+   "min": 4.284534059e-06
+  },
+  "8": {
+   "max": 4.485780107e-06,
+   "min": 4.479514471e-06
+  }
+ },
+ "pixel_depth_information_exponent": {
+  "coplanar_K5": 3.967615114,
+  "staggered_K4": 2.066442563
+ },
+ "scale_std_comparison": [
+  {
+   "delta": 1.0,
+   "fused_ring3_4_rigid_views": 0.8318157947,
+   "modulated_K2_one_frame": 0.1063330942,
+   "modulated_K3_one_frame": 0.1062550387,
+   "modulated_K4_one_frame": 0.1062549754,
+   "single_led_4_rigid_views": 0.1255078095
+  },
+  {
+   "delta": 2.0,
+   "fused_ring3_4_rigid_views": 0.2075676961,
+   "modulated_K2_one_frame": 0.052689983,
+   "modulated_K3_one_frame": 0.05253592696,
+   "modulated_K4_one_frame": 0.05253542729,
+   "single_led_4_rigid_views": 0.05908901078
+  },
+  {
+   "delta": 3.0,
+   "fused_ring3_4_rigid_views": 0.09187285102,
+   "modulated_K2_one_frame": 0.03458070614,
+   "modulated_K3_one_frame": 0.03435496971,
+   "modulated_K4_one_frame": 0.03435332329,
+   "single_led_4_rigid_views": 0.03606942723
+  },
+  {
+   "delta": 5.0,
+   "fused_ring3_4_rigid_views": 0.03262711539,
+   "modulated_K2_one_frame": 0.01963433674,
+   "modulated_K3_one_frame": 0.01928874346,
+   "modulated_K4_one_frame": 0.01928175619,
+   "single_led_4_rigid_views": 0.01726420344
+  }
+ ],
+ "surface_reconstruction": {
+  "deltas": [
+   0.5,
+   1.0,
+   2.0,
+   3.0
+  ],
+  "layouts": {
+   "K3": {
+    "exponent": -2.016295744,
+    "median_std_log_depth": [
+     40.73846725,
+     10.11158618,
+     2.48927964,
+     1.087702628
+    ],
+    "weakest_mode_overlap_with_gauge": [
+     0.9999998611,
+     0.9999988518,
+     0.9999815831,
+     0.9998999769
+    ]
+   },
+   "K4": {
+    "exponent": -1.975932464,
+    "median_std_log_depth": [
+     5.972202618,
+     1.50303169,
+     0.3859265449,
+     0.1793582719
+    ],
+    "weakest_mode_overlap_with_gauge": [
+     0.9999999115,
+     0.999998586,
+     0.9999774538,
+     0.9998865156
+    ]
+   },
+   "K4_staggered": {
+    "exponent": -1.053655001,
+    "median_std_log_depth": [
+     0.08680173285,
+     0.04208455034,
+     0.02014488879,
+     0.01310722177
+    ],
+    "weakest_mode_overlap_with_gauge": [
+     0.9972400053,
+     0.9974240935,
+     0.9979453782,
+     0.9984986918
+    ]
+   },
+   "K6": {
+    "exponent": -1.98704476,
+    "median_std_log_depth": [
+     7.313038442,
+     1.834807831,
+     0.4653478431,
+     0.2119016669
+    ],
+    "weakest_mode_overlap_with_gauge": [
+     0.999999908,
+     0.9999985293,
+     0.9999765782,
+     0.9998823596
+    ]
+   }
+  },
+  "sigma": 0.01
+ }
+}

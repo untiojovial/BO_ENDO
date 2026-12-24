@@ -1,0 +1,69 @@
+{
+ "R": 20.0,
+ "Y": 1.0,
+ "anchored": [
+  {
+   "axial": 1.944651632,
+   "axial_beam": 2.0,
+   "budget": 12.56637061,
+   "ell": 40.0,
+   "lateral": 5.660203545,
+   "lateral_beam": 5.819507425,
+   "roll_deg": 9.757119665,
+   "tilt_deg": 7.887223509
+  },
+  {
+   "axial": 3.941823668,
+   "axial_beam": 4.0,
+   "budget": 25.13274123,
+   "ell": 80.0,
+   "lateral": 15.91068955,
+   "lateral_beam": 16.23165631,
+   "roll_deg": 19.51423933,
+   "tilt_deg": 15.97493093
+  },
+  {
+   "axial": 7.935734404,
+   "axial_beam": 8.0,
+   "budget": 50.26548246,
+   "ell": 160.0,
+   "lateral": 55.01264155,
+   "lateral_beam": 55.69440427,
+   "roll_deg": 39.02847866,
+   "tilt_deg": 32.14877484
+  },
+  {
+   "axial": 15.92331674,
+   "axial_beam": 16.0,
+   "budget": 100.5309649,
+   "ell": 320.0,
+   "lateral": 210.9490125,
+   "lateral_beam": 212.5452109,
+   "roll_deg": 78.05695732,
+   "tilt_deg": 64.49554863
+  }
+ ],
+ "estimator_worst_case_over_radius": {
+  "minimum_energy": 0.9999999996,
+  "shifted": [
+   1.1,
+   1.3,
+   1.5
+  ]
+ },
+ "exponents": {
+  "axial_budget": 0.5,
+  "axial_length": 0.5039328521,
+  "axial_radius": -0.5015227767,
+  "axial_thickness": -0.5028637823,
+  "lateral_length": 1.455081172,
+  "lateral_radius": -1.486844834
+ },
+ "h": 2.0,
+ "nu": 0.45,
+ "unanchored_rigid_energy": {
+  "axial": 0.0,
+  "lateral": 3.265996659e-15,
+  "tilt": 2.613319714e-14
+ }
+}

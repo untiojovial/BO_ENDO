@@ -2,7 +2,7 @@
 
 \paragraph{Protocol.} Hypotheses, thresholds, configuration, data manifest and code were fixed by SHA-256 hash before the campaign ran, after a development stage on separate seeds and two clips that the protocol names. The programs refuse to run if a hash differs. \Cref{tab:hyp} reports every hypothesis, including those that failed. Intervals are at \(95\%\) (Wilson for proportions, bootstrap for medians). There is no correction for multiplicity; each hypothesis had a single preset criterion.
 
-\paragraph{Data.} Scanned geometry comes from C3VD-DEFCOL \cite{defcol}, a deformable extension of C3VD \cite{c3vd}: \nClips{} clips from four segments of two silicone colons, of which we use the per-frame meshes and the camera trajectories. We do not use its colour images. They are produced by a generative model and follow no known photometric law. The images of the first two benches are therefore simulated with \cref{eq:model} on scanned geometry. This tests the consequences of the model on realistic shapes and motions, not the model itself (\cref{sec:discussion}).
+\paragraph{Data.} Scanned geometry comes from C3VD-DEFCOL \cite{defcol}, a deformable extension of C3VD \cite{c3vd}: \nClips{} clips from four segments of two silicone colons, of which we use the per-frame meshes and the camera trajectories. We do not use its colour images. They are produced by a generative model and follow no known photometric law. The images of the first two benches are therefore simulated with \cref{eq:model}, on synthetic tubes and on scanned geometry. This tests the consequences of the model on realistic shapes and motions, not the model itself (\cref{sec:discussion}).
 
 \input{generated/hypotheses}
 
